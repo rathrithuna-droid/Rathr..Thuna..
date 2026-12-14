@@ -1,0 +1,2297 @@
+<!DOCTYPE html>
+<html lang="ml" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07131E" />
+  <title>രാത്രി തുണ | Rathri Thuna — രാത്രികാല അടിയന്തര സഹായം</title>
+  <!-- Dynamic Web App Manifest -->
+  <link id="dynamicManifestLink" rel="manifest" href="" />
+  <!-- Google Fonts: Inter, Noto Sans Malayalam, Noto Sans Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#07131E] text-[#EAF6FA] min-h-screen antialiased overflow-x-hidden selection:bg-[#48CAE4]/30 selection:text-white" style="font-family: 'Inter', 'Noto Sans Malayalam', 'Noto Sans Devanagari', sans-serif;">
+
+  <!-- Admin-Managed Optional Announcement Banner -->
+  <div id="announcementBar" class="hidden w-full bg-[#0C1F2E] border-b border-[#48CAE4]/35 text-[#D8F4FB] text-xs sm:text-sm py-2.5 px-4 text-center font-medium"></div>
+
+  <!-- 1. Top Header & Navigation -->
+  <header class="sticky top-0 z-30 w-full bg-[#07131E]/95 backdrop-blur-md border-b border-[#48CAE4]/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <!-- Brand: Minimalist RT Crescent Moon SVG + രാത്രി തുണ -->
+      <a href="#home" class="flex items-center gap-3 min-w-0 focus:outline-none">
+        <div class="w-11 h-11 rounded-2xl bg-[#0C1F2E] border border-[#48CAE4]/45 flex items-center justify-center shadow-lg shadow-black/40 shrink-0">
+          <svg viewBox="0 0 40 40" class="w-7 h-7" fill="none" aria-hidden="true">
+            <path d="M26.2 7.2A12.6 12.6 0 1 0 32.8 27.8A10.2 10.2 0 1 1 26.2 7.2Z" fill="#48CAE4" data-accent-fill="true" />
+            <text x="14.2" y="24.4" fill="#07131E" font-size="10.2" font-weight="800" font-family="Inter, sans-serif">RT</text>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span id="headerBrandTitle" class="text-base sm:text-lg font-extrabold tracking-tight text-white truncate">രാത്രി തുണ</span>
+            <span id="networkPill" class="hidden sm:inline-flex items-center gap-1 rounded-full bg-[#0C1F2E] border border-[#48CAE4]/25 px-2 py-0.5 text-[10px] font-semibold text-[#9BE3F2]">
+              <span id="networkDot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              <span id="networkText">Online</span>
+            </span>
+          </div>
+          <p id="headerBrandSubtitle" class="text-[11px] text-[#94BDCE] truncate">രാത്രികാല അടിയന്തര സഹായം (10:00 PM - 6:00 AM)</p>
+        </div>
+      </a>
+
+      <!-- Center Navigation -->
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-6 text-xs font-semibold text-[#C6E5F0]">
+        <a href="#home" id="navHome" class="text-[#F59E0B] hover:text-[#FBBF24] transition">ഹോം</a>
+        <a href="#services" id="navServices" class="hover:text-white transition">സർവീസുകൾ</a>
+        <a href="#districts" id="navDistricts" class="hover:text-white transition">ജില്ലകൾ</a>
+        <a href="#partners" id="navPartners" class="hover:text-white transition">പങ്കാളികൾ</a>
+        <button type="button" id="navAdmin" class="hover:text-white transition">അഡ്മിൻ</button>
+      </nav>
+
+      <!-- Right Actions: PWA Install, Language Switcher, SOS Quick Drawer Button, Settings Gear -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" id="installPwaBtn" class="hidden items-center gap-1 rounded-xl bg-[#0C1F2E] hover:bg-[#143147] border border-[#48CAE4]/35 px-2.5 py-2 text-[11px] font-semibold text-[#9BE3F2] transition">
+          <svg class="w-3.5 h-3.5 text-[#48CAE4]" data-accent-stroke="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path>
+          </svg>
+          <span class="hidden xl:inline">Install</span>
+        </button>
+
+        <div class="inline-flex items-center rounded-xl bg-[#0C1F2E] border border-[#48CAE4]/25 p-1" role="group" aria-label="Language switcher">
+          <button type="button" data-lang="ml" class="lang-btn px-2 py-1 rounded-lg text-[11px] font-semibold transition">മലയാളം</button>
+          <button type="button" data-lang="en" class="lang-btn px-2 py-1 rounded-lg text-[11px] font-semibold transition">English</button>
+          <button type="button" data-lang="hi" class="lang-btn px-2 py-1 rounded-lg text-[11px] font-semibold transition">हिन्दी</button>
+        </div>
+
+        <button type="button" id="openSosDrawerBtn" class="hidden sm:inline-flex items-center rounded-xl border border-[#48CAE4]/50 hover:border-[#48CAE4] bg-[#0C1F2E] hover:bg-[#133046] px-3 py-2 text-xs font-semibold text-white transition">
+          അടിയന്തര കോൾ
+        </button>
+
+        <button type="button" id="openSettingsBtn" aria-label="Settings" class="inline-flex items-center justify-center p-2.5 rounded-xl bg-[#0C1F2E] hover:bg-[#143147] border border-[#48CAE4]/35 text-[#D8F4FB] transition">
+          <svg class="w-4 h-4 text-[#48CAE4]" data-accent-stroke="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <!-- 2. Split Hero Section (Matching reference 51659.png) -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-8 lg:pt-12 lg:pb-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+        <!-- Left Copy Column -->
+        <div class="lg:col-span-6 flex flex-col justify-center space-y-5">
+          <p id="heroEyebrow" class="text-xs sm:text-sm font-semibold text-[#F59E0B] tracking-wide">
+            രാത്രികാല അടിയന്തര വാഹന സഹായം | 10 PM - 6 AM
+          </p>
+          <h1 id="heroHeadline" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-[1.18] tracking-tight">
+            രാത്രിയിൽ വഴിയിലായാൽ ഭയക്കേണ്ട, രാത്രി തുണ കൂടെയുണ്ട്.
+          </h1>
+          <p id="heroSubheadline" class="text-sm sm:text-base font-medium text-[#9CC5D6]">
+            Night-time Emergency Roadside Assistance Across Kerala
+          </p>
+          <p id="heroDescription" class="text-sm text-[#9CBFD0] leading-relaxed max-w-xl">
+            ലോറി, ഹെവി വാഹനങ്ങൾ, കാർ, ബൈക്ക് റിപ്പയർ, പഞ്ചർ വർക്ക്, ബാറ്ററി സർവീസ്, ടോവിംഗ് &amp; റിക്കവറി വണ്ടികൾ എന്നിവയ്ക്ക് രാത്രി 10 മുതൽ രാവിലെ 6 വരെ വിശ്വസിക്കാവുന്ന സഹായം. ആലപ്പുഴ • എറണാകുളം • കോട്ടയം.
+          </p>
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a href="#directorySection" class="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-[#48CAE4] via-[#F59E0B] to-[#EA580C] hover:opacity-95 text-[#07131E] font-extrabold text-sm px-6 py-3.5 shadow-lg shadow-amber-950/30 transition">
+              <span id="heroPrimaryCtaLabel">സഹായം വിളിക്കുക</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.63 2.62a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.46-1.2a2 2 0 0 1 2.11-.45c.84.3 1.72.51 2.62.63A2 2 0 0 1 22 16.92Z"></path>
+              </svg>
+            </a>
+            <a href="#helpdesk" class="inline-flex items-center gap-2 rounded-2xl bg-[#0C1F2E] hover:bg-[#143147] border border-[#48CAE4]/35 text-[#EAF6FA] font-semibold text-sm px-5 py-3.5 transition">
+              <span id="heroSecondaryCtaLabel">വിവരങ്ങൾ അറിയാം</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Real Photographic Image Slot (hero.png + drag/drop & file picker persisted in IndexedDB/localStorage) -->
+        <div class="lg:col-span-6">
+          <div id="heroPhotoDropzone" class="group relative h-72 sm:h-96 lg:h-full min-h-[320px] rounded-3xl overflow-hidden border border-[#48CAE4]/25 bg-[#0C1F2E] shadow-2xl shadow-black/50">
+            <img id="heroImg" src="hero.png" alt="രാത്രികാല വാഹന റിപ്പയർ സഹായം — hero.png" class="w-full h-full object-cover block" />
+            <!-- Clean dark frame shown only if hero.png is missing and no photo is uploaded yet -->
+            <div id="heroFallbackFrame" class="hidden absolute inset-0 bg-gradient-to-br from-[#0B1E2E] via-[#07131E] to-[#0E283C] flex flex-col items-center justify-center text-center p-6 gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-[#0C1F2E] border border-[#48CAE4]/35 flex items-center justify-center text-[#48CAE4]">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="16" rx="3"></rect>
+                  <circle cx="8.5" cy="9.5" r="1.5"></circle>
+                  <path d="m21 16-5-5-4 4-2-2-5 5"></path>
+                </svg>
+              </div>
+              <p class="text-sm font-bold text-white">hero.png</p>
+              <p id="heroFallbackHint" class="text-xs text-[#94BDCE] max-w-xs">
+                ഈ ഫോൾഡറിൽ hero.png ഇടുക അല്ലെങ്കിൽ താഴെയുള്ള ബട്ടൺ വഴി ഫോണിൽ നിന്ന് ഫോട്ടോ തിരഞ്ഞെടുക്കുക.
+              </p>
+            </div>
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#07131E]/80 via-transparent to-[#07131E]/20"></div>
+            <input id="heroFileInput" type="file" accept="image/*" class="hidden" />
+            <button type="button" id="heroChangePhotoBtn" class="opacity-90 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-xl bg-[#07131E]/90 hover:bg-[#0C1F2E] border border-[#48CAE4]/45 px-3.5 py-2 text-xs font-semibold text-white shadow-lg transition">
+              <svg class="w-3.5 h-3.5 text-[#48CAE4]" data-accent-stroke="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M4 16v1a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-1M16 8l-4-4-4 4M12 4v12"></path>
+              </svg>
+              <span class="change-photo-label">ഫോട്ടോ മാറ്റുക</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. District Bar -->
+    <section id="districts" class="border-y border-[#48CAE4]/15 bg-[#050E17]/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-center gap-3">
+        <span id="districtStripLabel" class="text-xs sm:text-sm font-medium text-[#9CBFD0]">ലഭ്യമായ പ്രധാന ജില്ലകൾ:</span>
+        <div id="heroDistrictStrip" class="flex flex-wrap items-center justify-center gap-2.5"></div>
+      </div>
+    </section>
+
+    <!-- 4. Service Showcase Section (5 Glowing Cards) + 5. Interactive Worker Directory -->
+    <section id="services" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16 space-y-12">
+      <div class="text-center max-w-2xl mx-auto space-y-3">
+        <h2 id="servicesHeading" class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
+          എല്ലാവിധ വാഹനങ്ങൾക്കും അടിയന്തര സർവീസുകൾ.
+        </h2>
+        <p id="servicesSubtitle" class="text-xs sm:text-sm text-[#9CBFD0] leading-relaxed">
+          രാത്രി യാത്രയിൽ എന്ത് പ്രശ്നമുണ്ടായാലും തൊട്ടടുത്തുള്ള മെക്കാനിക്കിനെ മിനിറ്റുകൾക്കകം കണ്ടെത്താം.
+        </p>
+      </div>
+
+      <!-- 5 Glowing Bordered Showcase Cards -->
+      <div id="serviceShowcaseGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4"></div>
+
+      <!-- Two Centered Action Buttons -->
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a href="#directorySection" id="showcaseViewWorkersBtn" class="rounded-2xl bg-[#0C1F2E] hover:bg-[#15344B] border border-[#48CAE4]/35 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white transition">
+          വർക്കർമാരെ കാണുക
+        </a>
+        <a href="#partners" id="showcaseRegisterBtn" class="rounded-2xl bg-[#0C1F2E] hover:bg-[#15344B] border border-[#F59E0B]/45 px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#FDE68A] transition">
+          രജിസ്റ്റർ ചെയ്യുക (₹380)
+        </a>
+      </div>
+
+      <!-- Interactive Worker Directory (7 filterable categories + District + Search) -->
+      <div id="directorySection" class="rounded-3xl bg-[#0C1F2E] border border-[#48CAE4]/25 p-5 sm:p-7 space-y-6 shadow-xl shadow-black/30">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h3 id="directoryHeading" class="text-lg sm:text-xl font-bold text-white">ലഭ്യമായ വർക്കർമാരുടെ ലിസ്റ്റ്</h3>
+            <p id="directorySubheading" class="text-xs text-[#94BDCE] mt-0.5">വിഭാഗമോ സ്ഥലമോ തിരഞ്ഞെടുത്ത് ഉടൻ വിളിക്കുകയോ WhatsApp + GPS അയയ്ക്കുകയോ ചെയ്യാം.</p>
+          </div>
+          <div class="w-full md:w-80">
+            <input id="searchInput" type="search" placeholder="ചേർത്തല, അമ്പലപ്പുഴ, കായംകുളം..." class="w-full rounded-xl bg-[#07131E] border border-[#48CAE4]/30 px-4 py-2.5 text-sm text-white placeholder-[#6D98AB] focus:outline-none focus:border-[#48CAE4]" />
+          </div>
+        </div>
+
+        <!-- Category Filter Pills (എല്ലാം + 7 categories) -->
+        <div id="categoryChipBar" class="flex flex-wrap gap-2"></div>
+
+        <!-- Worker Cards Grid -->
+        <div id="workersGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        <div id="emptyWorkersNotice" class="hidden rounded-2xl bg-[#07131E] border border-dashed border-[#48CAE4]/25 py-10 px-4 text-center text-sm text-[#94BDCE]"></div>
+      </div>
+    </section>
+
+    <!-- 6. Help Desk & Partner Registration Section (Matching bottom of 51659.png) -->
+    <section id="helpdesk" class="max-w-7xl mx-auto px-4 sm:px-6 pb-16 space-y-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-3xl bg-[#0C1F2E] border border-[#48CAE4]/25 p-5 sm:p-8 shadow-2xl shadow-black/35">
+        <!-- Left Real Photographic Image Slot (recovery.png + drag/drop & file picker) -->
+        <div class="lg:col-span-6">
+          <div id="recoveryPhotoDropzone" class="group relative rounded-2xl overflow-hidden border border-[#48CAE4]/25 bg-[#07131E] h-64 sm:h-72 lg:h-80">
+            <img id="recoveryImg" src="recovery.png" alt="ഫ്ലാറ്റ്ബെഡ് റിക്കവറി സഹായം — recovery.png" class="w-full h-full object-cover block" />
+            <div id="recoveryFallbackFrame" class="hidden absolute inset-0 bg-gradient-to-br from-[#0B1E2E] via-[#07131E] to-[#0E283C] flex flex-col items-center justify-center text-center p-6 gap-2.5">
+              <div class="w-11 h-11 rounded-2xl bg-[#0C1F2E] border border-[#48CAE4]/35 flex items-center justify-center text-[#48CAE4]">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="16" rx="3"></rect>
+                  <circle cx="8.5" cy="9.5" r="1.5"></circle>
+                  <path d="m21 16-5-5-4 4-2-2-5 5"></path>
+                </svg>
+              </div>
+              <p class="text-sm font-bold text-white">recovery.png</p>
+              <p id="recoveryFallbackHint" class="text-xs text-[#94BDCE] max-w-xs">
+                ഈ ഫോൾഡറിൽ recovery.png ഇടുക അല്ലെങ്കിൽ ഫോട്ടോ തിരഞ്ഞെടുക്കുക.
+              </p>
+            </div>
+            <input id="recoveryFileInput" type="file" accept="image/*" class="hidden" />
+            <button type="button" id="recoveryChangePhotoBtn" class="opacity-90 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 absolute bottom-3.5 right-3.5 inline-flex items-center gap-1.5 rounded-xl bg-[#07131E]/90 hover:bg-[#0C1F2E] border border-[#48CAE4]/45 px-3 py-2 text-xs font-semibold text-white shadow-lg transition">
+              <svg class="w-3.5 h-3.5 text-[#48CAE4]" data-accent-stroke="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M4 16v1a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-1M16 8l-4-4-4 4M12 4v12"></path>
+              </svg>
+              <span class="change-photo-label">ഫോട്ടോ മാറ്റുക</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Help Desk Steps -->
+        <div class="lg:col-span-6 space-y-5">
+          <h2 id="helpdeskHeading" class="text-2xl sm:text-3xl font-extrabold text-white leading-snug">
+            രാത്രി തുണ ഹെൽപ്പ് ഡെസ്ക് — ലളിതം, സുരക്ഷിതം
+          </h2>
+          <ol class="space-y-3.5 text-sm sm:text-base text-[#C8E7F2]">
+            <li id="step1Text" class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-[#48CAE4]/20 border border-[#48CAE4]/45 text-[#48CAE4] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5" data-accent-text="true">1</span>
+              <span>ജില്ലയും സർവീസും തിരഞ്ഞെടുക്കുക</span>
+            </li>
+            <li id="step2Text" class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-[#48CAE4]/20 border border-[#48CAE4]/45 text-[#48CAE4] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5" data-accent-text="true">2</span>
+              <span>തൊട്ടടുത്തുള്ള ആളിലേക്ക് വിളിക്കുക</span>
+            </li>
+            <li id="step3Text" class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-[#48CAE4]/20 border border-[#48CAE4]/45 text-[#48CAE4] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5" data-accent-text="true">3</span>
+              <span>WhatsApp ലൊക്കേഷൻ പങ്കിടുക</span>
+            </li>
+          </ol>
+
+          <div class="pt-3 border-t border-[#48CAE4]/20 space-y-3">
+            <div id="sosLabel" class="text-xs font-bold uppercase tracking-wider text-[#F59E0B]">അടിയന്തര SOS നമ്പറുകൾ</div>
+            <div id="sosGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ₹380 Partner Registration Card (Google Pay 7356250424) -->
+      <div id="partners" class="rounded-3xl bg-[#0C1F2E] border border-[#48CAE4]/25 p-5 sm:p-8 space-y-6 shadow-2xl shadow-black/35">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 id="regHeading" class="text-xl sm:text-2xl font-extrabold text-white">വർക്കർ / വർക്ക്‌ഷോപ്പ് രജിസ്ട്രേഷൻ</h2>
+            <p id="regSubheading" class="text-xs sm:text-sm text-[#9CC5D6] mt-1">
+              വിവരങ്ങൾ നൽകി Google Pay വഴി ഫീസ് അടച്ച ശേഷം UTR നമ്പർ അഡ്മിൻ WhatsApp-ലേക്ക് അയയ്ക്കുക.
+            </p>
+          </div>
+          <div class="inline-flex items-center gap-2 rounded-2xl bg-[#07131E] border border-[#F59E0B]/45 px-4 py-2.5 self-start shrink-0">
+            <span id="regFeeDisplay" class="text-xl font-extrabold text-[#F59E0B]">₹380</span>
+            <span id="regDaysDisplay" class="text-xs text-[#C6E5F0]">/ 45 ദിവസം</span>
+          </div>
+        </div>
+
+        <form id="workerRegForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div>
+            <label for="regName" class="block text-xs font-semibold text-[#A8CDDD] mb-1.5">പേര് / വർക്ക്‌ഷോപ്പ്</label>
+            <input id="regName" type="text" required class="w-full rounded-xl bg-[#07131E] border border-[#48CAE4]/30 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#48CAE4]" />
+          </div>
+          <div>
+            <label for="regDistrict" class="block text-xs font-semibold text-[#A8CDDD] mb-1.5">ജില്ല</label>
+            <select id="regDistrict" class="w-full rounded-xl bg-[#07131E] border border-[#48CAE4]/30 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#48CAE4]"></select>
+          </div>
+          <div>
+            <label for="regArea" class="block text-xs font-semibold text-[#A8CDDD] mb-1.5">ടൗൺ / ഏരിയ / ജംഗ്ഷൻ</label>
+            <input id="regArea" type="text" required class="w-full rounded-xl bg-[#07131E] border border-[#48CAE4]/30 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#48CAE4]" />
+          </div>
+          <div>
+            <label for="regPhone" class="block text-xs font-semibold text-[#A8CDDD] mb-1.5">പ്രധാന ഫോൺ നമ്പർ</label>
+            <input id="regPhone" type="tel" required class="w-full rounded-xl bg-[#07131E] border border-[#48CAE4]/30 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#48CAE4]" />
+          </div>
+          <div>
+            <label for="regBackupPhone" class="block text-xs font-semibold text-[#A8CDDD] mb-1.5">ബാക്കപ്പ് നമ്പർ (നിർബന്ധമില്ല)</label>
+            <input id="regBackupPhone" type="tel" class="w-full rounded-xl bg-[#07131E] border border-[#48CAE4]/30 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#48CAE4]" />
+          </div>
+          <div>
+            <label for="regUtr" class="block text-xs font-semibold text-[#A8CDDD] mb-1.5">UTR / Transaction ID</label>
+            <input id="regUtr" type="text" placeholder="12-digit UPI UTR" class="w-full rounded-xl bg-[#07131E] border border-[#48CAE4]/30 px-3.5 py-2.5 text-sm text-white font-mono placeholder-[#6A94A8] focus:outline-none focus:border-[#48CAE4]" />
+          </div>
+
+          <div class="sm:col-span-2 lg:col-span-3 space-y-2">
+            <span class="block text-xs font-semibold text-[#A8CDDD]">ചെയ്യുന്ന സർവീസുകൾ തിരഞ്ഞെടുക്കുക</span>
+            <div id="regCatPicker" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <div class="sm:col-span-2 lg:col-span-3 rounded-2xl bg-[#07131E] border border-[#48CAE4]/25 p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="text-xs font-semibold text-[#94BDCE]">Google Pay / UPI നമ്പർ</div>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span id="gpayDisplayText" class="font-mono text-sm sm:text-base font-bold text-white">+91 73562 50424 (7356250424)</span>
+                <button type="button" id="copyGpayBtn" class="rounded-lg bg-[#0C1F2E] hover:bg-[#15344B] border border-[#48CAE4]/35 px-2.5 py-1 text-xs font-semibold text-[#9BE3F2] transition">
+                  Copy Number
+                </button>
+              </div>
+              <div id="gpayPayeeSub" class="text-xs text-[#7FA9BC]">Rathri Thuna</div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <a id="gpayDeepLink" href="upi://pay?pa=7356250424&pn=Rathri%20Thuna&am=380&cu=INR" class="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-[#F59E0B] to-[#EA580C] hover:opacity-95 text-[#07131E] font-extrabold text-xs sm:text-sm px-4 py-2.5 transition">
+                <span id="gpayPayBtnLabel">Google Pay വഴി അടയ്ക്കുക</span>
+              </a>
+              <button type="button" id="sendUtrWaBtn" class="inline-flex items-center justify-center rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 font-semibold text-xs sm:text-sm px-4 py-2.5 transition">
+                <span id="sendUtrWaLabel">WhatsApp-ൽ UTR അയയ്ക്കുക</span>
+              </button>
+              <button type="submit" id="regSubmitBtn" class="inline-flex items-center justify-center rounded-xl bg-[#0C1F2E] hover:bg-[#163650] border border-[#48CAE4]/40 text-white font-semibold text-xs sm:text-sm px-4 py-2.5 transition">
+                ലിസ്റ്റിൽ ചേർക്കുക
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-[#48CAE4]/15 py-6 px-4 text-center text-xs text-[#7FA9BC]">
+    <p id="footerText">© 2026 രാത്രി തുണ • 10:00 PM - 6:00 AM</p>
+  </footer>
+
+  <!-- SOS Quick Drawer -->
+  <div id="sosDrawerModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-6">
+    <div class="w-full max-w-md rounded-3xl bg-[#0C1F2E] border border-[#48CAE4]/35 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-[#07131E] border-b border-[#48CAE4]/25 flex items-center justify-between">
+        <div>
+          <h3 id="sosDrawerTitle" class="text-base font-bold text-white">അടിയന്തര SOS നമ്പറുകൾ</h3>
+          <p class="text-xs text-[#94BDCE]">10:00 PM - 6:00 AM</p>
+        </div>
+        <button type="button" id="closeSosDrawerBtn" aria-label="Close" class="p-2 rounded-xl bg-[#0C1F2E] hover:bg-[#163650] border border-[#48CAE4]/25 text-white">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div id="sosDrawerList" class="p-5 space-y-2.5"></div>
+    </div>
+  </div>
+
+  <!-- 7. Masked PIN-Protected Admin & Settings Modal -->
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto">
+    <div class="w-full max-w-4xl rounded-3xl bg-[#0C1F2E] border border-[#48CAE4]/35 shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
+      <div class="px-5 sm:px-6 py-4 bg-[#07131E] border-b border-[#48CAE4]/25 flex items-center justify-between gap-3">
+        <div>
+          <h3 id="modalHeading" class="text-base sm:text-lg font-bold text-white">സെറ്റിംഗ്സ്</h3>
+          <p id="modalSubheading" class="text-xs text-[#94BDCE]">അഡ്മിൻ പാനൽ</p>
+        </div>
+        <button type="button" id="closeSettingsBtn" aria-label="Close" class="p-2 rounded-xl bg-[#0C1F2E] hover:bg-[#163650] border border-[#48CAE4]/25 text-[#DDF6FC] transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Masked Password Gate (No PIN value or hint anywhere in UI) -->
+      <div id="adminPinGate" class="p-6 sm:p-10 max-w-sm mx-auto w-full space-y-4">
+        <form id="pinUnlockForm" class="space-y-4" autocomplete="off">
+          <label for="adminPinInput" id="adminPinLabel" class="block text-xs font-semibold text-[#A8CDDD] text-center">അഡ്മിൻ പിൻ</label>
+          <input id="adminPinInput" type="password" inputmode="numeric" placeholder="••••" autocomplete="new-password" required class="w-full rounded-xl bg-[#07131E] border border-[#48CAE4]/35 px-4 py-3 text-center text-lg tracking-widest text-white focus:outline-none focus:border-[#48CAE4]" />
+          <p id="pinErrorMsg" class="hidden text-xs text-rose-300 text-center"></p>
+          <button type="submit" id="pinUnlockBtn" class="w-full rounded-xl bg-[#48CAE4] hover:opacity-90 text-[#07131E] font-bold py-3 text-sm transition" data-accent-bg="true">തുറക്കുക</button>
+        </form>
+      </div>
+
+      <!-- Unlocked Admin Tabs -->
+      <div id="adminUnlockedBody" class="hidden overflow-y-auto p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#48CAE4]/20 pb-3">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="tabWorkersBtn" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#48CAE4] text-[#07131E]" data-accent-bg="true">Workers</button>
+            <button type="button" id="tabSiteBtn" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#07131E] text-[#D8F4FB]">Site &amp; Photos</button>
+            <button type="button" id="tabCloudBtn" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#07131E] text-[#D8F4FB]">Cloud Sync &amp; Security</button>
+          </div>
+          <button type="button" id="adminLockBtn" class="rounded-xl bg-rose-950/80 hover:bg-rose-900 border border-rose-500/40 px-3 py-1.5 text-xs font-semibold text-rose-200">Lock</button>
+        </div>
+
+        <!-- Tab 1: Workers CRUD -->
+        <div id="panelWorkers" class="space-y-5">
+          <form id="adminWorkerForm" class="rounded-2xl bg-[#07131E] border border-[#48CAE4]/25 p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <input id="adminEditId" type="hidden" />
+            <div>
+              <label for="adminWName" class="block text-xs text-[#A8CDDD] mb-1">പേര് / വർക്ക്‌ഷോപ്പ്</label>
+              <input id="adminWName" type="text" required class="w-full rounded-xl bg-[#0C1F2E] border border-[#48CAE4]/30 px-3 py-2 text-sm text-white" />
+            </div>
+            <div>
+              <label for="adminWDistrict" class="block text-xs text-[#A8CDDD] mb-1">ജില്ല</label>
+              <select id="adminWDistrict" class="w-full rounded-xl bg-[#0C1F2E] border border-[#48CAE4]/30 px-3 py-2 text-sm text-white"></select>
+            </div>
+            <div>
+              <label for="adminWArea" class="block text-xs text-[#A8CDDD] mb-1">ടൗൺ / ഏരിയ / ജംഗ്ഷൻ</label>
+              <input id="adminWArea" type="text" required class="w-full rounded-xl bg-[#0C1F2E] border border-[#48CAE4]/30 px-3 py-2 text-sm text-white" />
+            </div>
+            <div>
+              <label for="adminWPhone" class="block text-xs text-[#A8CDDD] mb-1">പ്രധാന നമ്പർ</label>
+              <input id="adminWPhone" type="tel" required class="w-full rounded-xl bg-[#0C1F2E] border border-[#48CAE4]/30 px-3 py-2 text-sm text-white" />
+            </div>
+            <div>
+              <label for="adminWBackup" class="block text-xs text-[#A8CDDD] mb-1">ബാക്കപ്പ് നമ്പർ</label>
+              <input id="adminWBackup" type="tel" class="w-full rounded-xl bg-[#0C1F2E] border border-[#48CAE4]/30 px-3 py-2 text-sm text-white" />
+            </div>
+            <div>
+              <label for="adminWHours" class="block text-xs text-[#A8CDDD] mb-1">സമയം</label>
+              <input id="adminWHours" type="text" value="10:00 PM - 6:00 AM" class="w-full rounded-xl bg-[#0C1F2E] border border-[#48CAE4]/30 px-3 py-2 text-sm text-white" />
+            </div>
+            <div>
+              <label for="adminWJoined" class="block text-xs text-[#A8CDDD] mb-1">ചേർന്ന തീയതി</label>
+              <input id="adminWJoined" type="date" class="w-full rounded-xl bg-[#0C1F2E] border border-[#48CAE4]/30 px-3 py-2 text-sm text-white" />
+            </div>
+            <div class="sm:col-span-2 space-y-1.5">
+              <span class="block text-xs text-[#A8CDDD]">വിഭാഗങ്ങൾ (7 Categories)</span>
+              <div id="adminCatPicker" class="flex flex-wrap gap-1.5"></div>
+            </div>
+            <div class="sm:col-span-2 lg:col-span-3 flex flex-wrap items-center gap-2 pt-1">
+              <button type="submit" class="rounded-xl bg-[#48CAE4] hover:opacity-90 text-[#07131E] font-bold text-xs sm:text-sm px-4 py-2 transition" data-accent-bg="true">സേവ് ചെയ്യുക</button>
+              <button type="button" id="adminCancelEditBtn" class="hidden rounded-xl bg-[#0C1F2E] border border-[#48CAE4]/30 px-3 py-2 text-xs font-semibold text-[#D8F4FB]">റദ്ദാക്കുക</button>
+            </div>
+          </form>
+
+          <label class="flex items-center gap-2.5 rounded-2xl bg-[#07131E] border border-[#48CAE4]/25 px-4 py-3 text-xs sm:text-sm text-[#D8F4FB] cursor-pointer">
+            <input id="overrideExpiredToggle" type="checkbox" class="rounded border-[#48CAE4]/40" />
+            <span>കാലാവധി കഴിഞ്ഞ (Expired) നമ്പറുകളും പബ്ലിക് ലിസ്റ്റിൽ കാണിക്കുക</span>
+          </label>
+
+          <div id="adminWorkersList" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Tab 2: Site Settings, Photos & Payments -->
+        <form id="panelSite" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4" autocomplete="off">
+          <div>
+            <label for="cfgSiteName" class="block text-xs text-[#A8CDDD] mb-1">സൈറ്റ് പേര്</label>
+            <input id="cfgSiteName" type="text" class="w-full rounded-xl bg-[#07131E] border border-[#48CAE4]/30 px-3 py-2 text-sm text-white" />
+          </div>
+          <div>
+            <label for="cfgServiceHours" class="block text-xs text-[#A8CDDD] mb-1">പ്രവർത്തന സമയം</label>
+            <input id="cfgServiceHours" type="text" class="w-full rounded-xl bg-[#07131E] border border-[#48CAE4]/30 px-3 py-2 text-sm text-white" />
+          </div>
+          <div class="sm:col-span-2 space-y-2">
+            <label class="inline-flex items-center gap-2 text-xs text-[#D8F4FB] cursor-pointer">
+              <input id="cfgAnnouncementEnabled" type="checkbox" class="rounded border-[#48CAE4]/40" />
+              <span>അറിയിപ്പ് ബാനർ കാണിക്കുക</span>
+            </label>
+            <input id="cfgAnnouncementText" type="text" placeholder="Announcement text..." class="w-full rounded-xl bg-[#07131E] border border-[#48CAE4]/30 px-3 py-2 text-sm text-white" />
+          </div>
+          <div>
+            <label for="cfgFee" class="block text-xs text-[#A8CDDD] mb-1">ലിസ്റ്റിംഗ് ഫീസ് (₹)</label>
+            <input id="cfgFee" type="number" min="0" class="w-full rounded-xl bg-[#07131E] border border-[#48CAE4]/30 px-3 py-2 text-sm text-white" />
+          </div>
+          <div>
+            <label for="cfgGooglePay" class="block text-xs text-[#A8CDDD] mb-1">Google Pay / UPI നമ്പർ</label>
+            <input id="cfgGooglePay" type="text" class="w-full rounded-xl bg-[#07131E] border border-[#48CAE4]/30 px-3 py-2 text-sm text-white font-mono" />
+          </div>
+          <div>
+            <label for="cfgAdminWa" class="block text-xs text-[#A8CDDD] mb-1">അഡ്മിൻ WhatsApp നമ്പർ</label>
+            <input id="cfgAdminWa" type="text" class="w-full rounded-xl bg-[#07131E] border border-[#48CAE4]/30 px-3 py-2 text-sm text-white font-mono" />
+          </div>
+          <div>
+            <label for="cfgAccent" class="block text-xs text-[#A8CDDD] mb-1">തീം ആക്സന്റ് കളർ</label>
+            <input id="cfgAccent" type="color" class="w-full h-10 rounded-xl bg-[#07131E] border border-[#48CAE4]/30 p-1 cursor-pointer" />
+          </div>
+          <div>
+            <label for="cfgSosAmbulance" class="block text-xs text-[#A8CDDD] mb-1">Ambulance (108)</label>
+            <input id="cfgSosAmbulance" type="text" class="w-full rounded-xl bg-[#07131E] border border-[#48CAE4]/30 px-3 py-2 text-sm text-white font-mono" />
+          </div>
+          <div>
+            <label for="cfgSosFire" class="block text-xs text-[#A8CDDD] mb-1">Fire Force (101)</label>
+            <input id="cfgSosFire" type="text" class="w-full rounded-xl bg-[#07131E] border border-[#48CAE4]/30 px-3 py-2 text-sm text-white font-mono" />
+          </div>
+          <div>
+            <label for="cfgSosPolice" class="block text-xs text-[#A8CDDD] mb-1">Police (112)</label>
+            <input id="cfgSosPolice" type="text" class="w-full rounded-xl bg-[#07131E] border border-[#48CAE4]/30 px-3 py-2 text-sm text-white font-mono" />
+          </div>
+          <div>
+            <label for="cfgSosHighway" class="block text-xs text-[#A8CDDD] mb-1">Highway Patrol</label>
+            <input id="cfgSosHighway" type="text" class="w-full rounded-xl bg-[#07131E] border border-[#48CAE4]/30 px-3 py-2 text-sm text-white font-mono" />
+          </div>
+
+          <!-- Real Photo Path or Direct Device Upload -->
+          <div class="rounded-2xl bg-[#07131E] border border-[#48CAE4]/25 p-3.5 space-y-2.5">
+            <label for="cfgHeroImg" class="block text-xs font-semibold text-[#A8CDDD]">Hero Photo (filename / URL)</label>
+            <input id="cfgHeroImg" type="text" placeholder="hero.png" class="w-full rounded-xl bg-[#0C1F2E] border border-[#48CAE4]/30 px-3 py-2 text-xs text-white font-mono" />
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="settingsUploadHeroBtn" class="rounded-lg bg-[#48CAE4] text-[#07131E] text-xs font-bold px-3 py-1.5" data-accent-bg="true">Upload Photo</button>
+              <button type="button" id="settingsResetHeroBtn" class="rounded-lg bg-[#0C1F2E] border border-[#48CAE4]/30 text-xs text-[#D8F4FB] px-3 py-1.5">Use hero.png</button>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-[#07131E] border border-[#48CAE4]/25 p-3.5 space-y-2.5">
+            <label for="cfgRecoveryImg" class="block text-xs font-semibold text-[#A8CDDD]">Recovery Photo (filename / URL)</label>
+            <input id="cfgRecoveryImg" type="text" placeholder="recovery.png" class="w-full rounded-xl bg-[#0C1F2E] border border-[#48CAE4]/30 px-3 py-2 text-xs text-white font-mono" />
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="settingsUploadRecoveryBtn" class="rounded-lg bg-[#48CAE4] text-[#07131E] text-xs font-bold px-3 py-1.5" data-accent-bg="true">Upload Photo</button>
+              <button type="button" id="settingsResetRecoveryBtn" class="rounded-lg bg-[#0C1F2E] border border-[#48CAE4]/30 text-xs text-[#D8F4FB] px-3 py-1.5">Use recovery.png</button>
+            </div>
+          </div>
+
+          <div class="sm:col-span-2">
+            <button type="submit" class="rounded-xl bg-[#48CAE4] hover:opacity-90 text-[#07131E] font-bold text-sm px-6 py-2.5 transition" data-accent-bg="true">Save Site Settings</button>
+          </div>
+        </form>
+
+        <!-- Tab 3: Cloud Sync & Security -->
+        <div id="panelCloud" class="hidden space-y-5">
+          <div class="rounded-2xl bg-[#07131E] border border-[#48CAE4]/25 p-4 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="text-sm font-bold text-white">Cloud Firestore v1 REST Sync</h4>
+              <span id="syncStatusPill" class="rounded-full bg-[#0C1F2E] border border-[#48CAE4]/30 px-2.5 py-1 text-[11px] font-semibold text-[#9BE3F2]">Local Cache</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="fsProjectId" class="block text-xs text-[#A8CDDD] mb-1">Project ID</label>
+                <input id="fsProjectId" type="text" class="w-full rounded-xl bg-[#0C1F2E] border border-[#48CAE4]/30 px-3 py-2 text-sm text-white font-mono" />
+              </div>
+              <div>
+                <label for="fsCollection" class="block text-xs text-[#A8CDDD] mb-1">Collection</label>
+                <input id="fsCollection" type="text" class="w-full rounded-xl bg-[#0C1F2E] border border-[#48CAE4]/30 px-3 py-2 text-sm text-white font-mono" />
+              </div>
+              <div class="sm:col-span-2">
+                <label for="fsApiKey" class="block text-xs text-[#A8CDDD] mb-1">Optional API Key</label>
+                <input id="fsApiKey" type="password" autocomplete="new-password" class="w-full rounded-xl bg-[#0C1F2E] border border-[#48CAE4]/30 px-3 py-2 text-sm text-white font-mono" />
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="fsSaveBtn" class="rounded-xl bg-[#48CAE4] text-[#07131E] font-bold text-xs px-4 py-2" data-accent-bg="true">Save Sync Config</button>
+              <button type="button" id="fsPushBtn" class="rounded-xl bg-[#0C1F2E] border border-[#48CAE4]/35 text-white font-semibold text-xs px-4 py-2">Push to Firestore</button>
+              <button type="button" id="fsPullBtn" class="rounded-xl bg-[#0C1F2E] border border-[#48CAE4]/35 text-white font-semibold text-xs px-4 py-2">Pull from Firestore</button>
+            </div>
+          </div>
+
+          <form id="firebaseSignInForm" class="rounded-2xl bg-[#07131E] border border-[#48CAE4]/25 p-4 grid grid-cols-1 sm:grid-cols-3 gap-3 items-end" autocomplete="off">
+            <div>
+              <label for="fbEmail" class="block text-xs text-[#A8CDDD] mb-1">Firebase Email</label>
+              <input id="fbEmail" type="email" required class="w-full rounded-xl bg-[#0C1F2E] border border-[#48CAE4]/30 px-3 py-2 text-xs text-white" />
+            </div>
+            <div>
+              <label for="fbPassword" class="block text-xs text-[#A8CDDD] mb-1">Password</label>
+              <input id="fbPassword" type="password" placeholder="••••" autocomplete="new-password" required class="w-full rounded-xl bg-[#0C1F2E] border border-[#48CAE4]/30 px-3 py-2 text-xs text-white" />
+            </div>
+            <button type="submit" class="rounded-xl bg-[#0C1F2E] hover:bg-[#163650] border border-[#48CAE4]/35 text-white font-semibold text-xs py-2.5 px-4">Firebase Sign In</button>
+          </form>
+
+          <form id="changePinForm" class="rounded-2xl bg-[#07131E] border border-[#48CAE4]/25 p-4 flex flex-col sm:flex-row sm:items-end gap-3" autocomplete="off">
+            <div class="flex-1">
+              <label for="newAdminPinInput" class="block text-xs text-[#A8CDDD] mb-1">Change Admin PIN</label>
+              <input id="newAdminPinInput" type="password" inputmode="numeric" placeholder="••••" autocomplete="new-password" required class="w-full rounded-xl bg-[#0C1F2E] border border-[#48CAE4]/30 px-3 py-2 text-sm text-white tracking-widest" />
+            </div>
+            <button type="submit" class="rounded-xl bg-[#48CAE4] hover:opacity-90 text-[#07131E] font-bold text-xs sm:text-sm px-5 py-2.5 transition" data-accent-bg="true">Update PIN</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Non-blocking Toast Message Box -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl bg-[#0C1F2E] border border-[#48CAE4]/50 text-white text-xs sm:text-sm font-medium px-4 py-3 shadow-2xl"></div>
+
+  <script>
+    // Storage & IndexedDB keys
+    const STORAGE_CONFIG = "rathri_thuna_cfg_v4";
+    const STORAGE_WORKERS = "rathri_thuna_workers_v4";
+    const STORAGE_SYNC = "rathri_thuna_sync_v4";
+    const STORAGE_PIN = "rathri_thuna_pin_v4";
+    const PHOTO_DB_NAME = "rathri_thuna_photos_db";
+    const PHOTO_STORE = "photos";
+
+    // Migrate legacy UPI ID from any previous storage key
+    function migrateLegacyUpi() {
+      const legacyKeys = [
+        "rathri_thuna_cfg_v1",
+        "rathri_thuna_cfg_v2",
+        "rathri_thuna_cfg_v3",
+        STORAGE_CONFIG
+      ];
+      legacyKeys.forEach((k) => {
+        try {
+          const raw = localStorage.getItem(k);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && /rathrithuna@/i.test(String(parsed.googlePayNumber || ""))) {
+            parsed.googlePayNumber = "7356250424";
+            localStorage.setItem(k, JSON.stringify(parsed));
+          }
+        } catch (e) {
+          // Ignore malformed legacy entries
+        }
+      });
+    }
+
+    // IndexedDB helpers for persisting large uploaded photos across reloads (with localStorage fallback)
+    function openPhotoDb() {
+      return new Promise((resolve, reject) => {
+        try {
+          const req = indexedDB.open(PHOTO_DB_NAME, 1);
+          req.onupgradeneeded = () => {
+            if (!req.result.objectStoreNames.contains(PHOTO_STORE)) {
+              req.result.createObjectStore(PHOTO_STORE);
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    async function saveStoredPhoto(slotKey, dataUrl) {
+      try {
+        const db = await openPhotoDb();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(PHOTO_STORE, "readwrite");
+          if (dataUrl) tx.objectStore(PHOTO_STORE).put(dataUrl, slotKey);
+          else tx.objectStore(PHOTO_STORE).delete(slotKey);
+          tx.oncomplete = resolve;
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (e) {
+        // Fallback to localStorage when IndexedDB is unavailable
+      }
+      try {
+        if (dataUrl) localStorage.setItem(`rt_photo_${slotKey}`, dataUrl);
+        else localStorage.removeItem(`rt_photo_${slotKey}`);
+      } catch (e) {
+        // Ignore quota exceeded if already saved in IndexedDB
+      }
+    }
+
+    async function loadStoredPhoto(slotKey) {
+      try {
+        const db = await openPhotoDb();
+        const result = await new Promise((resolve) => {
+          const tx = db.transaction(PHOTO_STORE, "readonly");
+          const req = tx.objectStore(PHOTO_STORE).get(slotKey);
+          req.onsuccess = () => resolve(req.result || "");
+          req.onerror = () => resolve("");
+        });
+        if (result) return result;
+      } catch (e) {
+        // Fall back to localStorage
+      }
+      try {
+        return localStorage.getItem(`rt_photo_${slotKey}`) || "";
+      } catch (e) {
+        return "";
+      }
+    }
+
+    function isoDaysAgo(offset) {
+      const d = new Date();
+      d.setHours(0, 0, 0, 0);
+      d.setDate(d.getDate() - Number(offset || 0));
+      return d.toISOString().slice(0, 10);
+    }
+
+    const DEFAULT_CONFIG = {
+      siteName: "രാത്രി തുണ",
+      serviceHours: "10:00 PM - 6:00 AM",
+      announcementEnabled: false,
+      announcementText: "",
+      listingFee: 380,
+      listingDays: 45,
+      googlePayNumber: "7356250424",
+      payeeName: "Rathri Thuna",
+      adminWhatsapp: "917356250424",
+      sosAmbulance: "108",
+      sosFire: "101",
+      sosPolice: "112",
+      sosHighway: "1033",
+      heroPhotoSrc: "hero.png",
+      recoveryPhotoSrc: "recovery.png",
+      accentColor: "#48CAE4",
+      overrideExpiredPublic: false
+    };
+
+    const DISTRICTS = [
+      { id: "alappuzha", ml: "ആലപ്പുഴ (Alappuzha)", en: "Alappuzha", hi: "अलप्पुझा" },
+      { id: "ernakulam", ml: "എറണാകുളം (Ernakulam)", en: "Ernakulam", hi: "एर्नाकुलम" },
+      { id: "kottayam", ml: "കോട്ടയം (Kottayam)", en: "Kottayam", hi: "कोट्टायम" }
+    ];
+
+    const CATEGORIES = [
+      { id: "lorry", ml: "ലോറി", en: "Lorry", hi: "लॉरी" },
+      { id: "heavy", ml: "ഹെവി", en: "Heavy", hi: "हेवी" },
+      { id: "car", ml: "കാർ", en: "Car", hi: "कार" },
+      { id: "bike", ml: "ബൈക്ക്", en: "Bike", hi: "बाइक" },
+      { id: "puncture", ml: "പഞ്ചർ", en: "Puncture", hi: "पंक्चर" },
+      { id: "battery", ml: "ബാറ്ററി", en: "Battery", hi: "बैटरी" },
+      { id: "recovery", ml: "റിക്കവറി", en: "Recovery", hi: "रिकवरी" }
+    ];
+
+    const SHOWCASE_CARDS = [
+      {
+        style: "amber",
+        filterCats: ["lorry", "heavy"],
+        mlTitle: "ലോറി & ഹെവി സർവീസ്",
+        mlDesc: "24/7 രാത്രികാല മെക്കാനിക്ക്, ബ്രേക്ക്‌ഡൗൺ റിപ്പയർ",
+        enTitle: "Lorry & Heavy Service",
+        enDesc: "24/7 highway mechanic & breakdown repair",
+        hiTitle: "लॉरी और हेवी सर्विस",
+        hiDesc: "24/7 हाईवे मैकेनिक और ब्रेकडाउन रिपेयर",
+        icon: `<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/>`
+      },
+      {
+        style: "teal",
+        filterCats: ["car", "bike"],
+        mlTitle: "കാർ & ബൈക്ക് റിപ്പയർ",
+        mlDesc: "എഞ്ചിൻ, ക്ലച്ച്, വയറിംഗ് തകരാറുകൾ",
+        enTitle: "Car & Bike Repair",
+        enDesc: "Engine, clutch & night wiring support",
+        hiTitle: "कार और बाइक रिपेयर",
+        hiDesc: "इंजन, क्लच और वायरिंग सहायता",
+        icon: `<path d="M5 13l2-5h10l2 5v4H5z"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/>`
+      },
+      {
+        style: "slate",
+        filterCats: ["puncture"],
+        mlTitle: "പഞ്ചർ & ടയർ വർക്ക്",
+        mlDesc: "സ്റ്റെപ്പിനി മാറ്റൽ, ട്യൂബ്‌ലെസ് പഞ്ചർ ഒട്ടിക്കൽ",
+        enTitle: "Puncture & Tyre Work",
+        enDesc: "Spare wheel change & tubeless puncture fix",
+        hiTitle: "पंक्चर और टायर वर्क",
+        hiDesc: "स्टेपनी बदलना और ट्यूबलेस पंक्चर रिपेयर",
+        icon: `<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4v5M12 15v5M4 12h5M15 12h5"/>`
+      },
+      {
+        style: "slate",
+        filterCats: ["recovery"],
+        mlTitle: "റിക്കവറി & ടോവിംഗ്",
+        mlDesc: "ഫ്ലാറ്റ്‌ബെഡ് സർവീസ്, വണ്ടി മാറ്റൽ",
+        enTitle: "Recovery & Towing",
+        enDesc: "Flatbed towing & safe vehicle transport",
+        hiTitle: "रिकवरी और टोइंग",
+        hiDesc: "फ्लैटबेड टोइंग और सुरक्षित वाहन परिवहन",
+        icon: `<path d="M3 16h14l4-6h-5l-2 3H3z"/><circle cx="7" cy="18" r="2"/><circle cx="16" cy="18" r="2"/>`
+      },
+      {
+        style: "slate",
+        filterCats: ["battery"],
+        mlTitle: "ബാറ്ററി & ജമ്പ് സ്റ്റാർട്ട്",
+        mlDesc: "ജമ്പ് സ്റ്റാർട്ട്, ബാറ്ററി റീപ്ലേസ്‌മെന്റ്",
+        enTitle: "Battery & Jump Start",
+        enDesc: "Instant jump-start & battery replacement",
+        hiTitle: "बैटरी और जंप स्टार्ट",
+        hiDesc: "तुरंत जंप-स्टार्ट और बैटरी सहायता",
+        icon: `<rect x="3" y="7" width="18" height="12" rx="2"/><path d="M7 7V5M17 7V5M7 13h4M15 13h2M16 12v2"/>`
+      }
+    ];
+
+    const SEED_WORKERS = [
+      {
+        id: "w-101",
+        name: "വേമ്പനാട് നൈറ്റ് മെക്കാനിക്",
+        district: "alappuzha",
+        area: "ചേർത്തല / NH 66",
+        hours: "10:00 PM - 6:00 AM",
+        phone: "9847112233",
+        backupPhone: "9847112244",
+        categories: ["car", "bike", "battery"],
+        joinedDate: isoDaysAgo(6),
+        validityDays: 45
+      },
+      {
+        id: "w-102",
+        name: "കായംകുളം ഹെവി & പഞ്ചർ",
+        district: "alappuzha",
+        area: "അമ്പലപ്പുഴ / കായംകുളം",
+        hours: "10:00 PM - 6:00 AM",
+        phone: "9847223344",
+        backupPhone: "",
+        categories: ["lorry", "heavy", "puncture"],
+        joinedDate: isoDaysAgo(40),
+        validityDays: 45
+      },
+      {
+        id: "w-103",
+        name: "കൊച്ചി 24x7 റിക്കവറി വാൻ",
+        district: "ernakulam",
+        area: "ഇടപ്പള്ളി / വൈറ്റില",
+        hours: "10:00 PM - 6:00 AM",
+        phone: "9847334455",
+        backupPhone: "9847334466",
+        categories: ["car", "recovery", "battery"],
+        joinedDate: isoDaysAgo(10),
+        validityDays: 45
+      },
+      {
+        id: "w-104",
+        name: "അങ്കമാലി ലോറി & ടയർ വർക്ക്",
+        district: "ernakulam",
+        area: "അങ്കമാലി / ആലുവ",
+        hours: "10:00 PM - 6:00 AM",
+        phone: "9847445566",
+        backupPhone: "",
+        categories: ["lorry", "heavy", "puncture", "recovery"],
+        joinedDate: isoDaysAgo(49),
+        validityDays: 45
+      },
+      {
+        id: "w-105",
+        name: "കോട്ടയം ടൗൺ ഓട്ടോ കെയർ",
+        district: "kottayam",
+        area: "നാഗമ്പടം / ഏറ്റുമാനൂർ",
+        hours: "10:00 PM - 6:00 AM",
+        phone: "9847556677",
+        backupPhone: "9847556688",
+        categories: ["car", "bike", "puncture", "battery"],
+        joinedDate: isoDaysAgo(3),
+        validityDays: 45
+      }
+    ];
+
+    const I18N = {
+      ml: {
+        brandSub: (h) => `രാത്രികാല അടിയന്തര സഹായം (${h})`,
+        navHome: "ഹോം",
+        navServices: "സർവീസുകൾ",
+        navDistricts: "ജില്ലകൾ",
+        navPartners: "പങ്കാളികൾ",
+        navAdmin: "അഡ്മിൻ",
+        emergencyCall: "അടിയന്തര കോൾ",
+        online: "Online",
+        offline: "Offline",
+        heroEyebrow: (h) => `രാത്രികാല അടിയന്തര വാഹന സഹായം | ${h}`,
+        heroHeadline: "രാത്രിയിൽ വഴിയിലായാൽ ഭയക്കേണ്ട, രാത്രി തുണ കൂടെയുണ്ട്.",
+        heroSubline: "Night-time Emergency Roadside Assistance Across Kerala",
+        heroDesc: "ലോറി, ഹെവി വാഹനങ്ങൾ, കാർ, ബൈക്ക് റിപ്പയർ, പഞ്ചർ വർക്ക്, ബാറ്ററി സർവീസ്, ടോവിംഗ് & റിക്കവറി വണ്ടികൾ എന്നിവയ്ക്ക് രാത്രി 10 മുതൽ രാവിലെ 6 വരെ വിശ്വസിക്കാവുന്ന സഹായം. ആലപ്പുഴ • എറണാകുളം • കോട്ടയം.",
+        heroPrimary: "സഹായം വിളിക്കുക",
+        heroSecondary: "വിവരങ്ങൾ അറിയാം",
+        changePhoto: "ഫോട്ടോ മാറ്റുക",
+        districtLabel: "ലഭ്യമായ പ്രധാന ജില്ലകൾ:",
+        all: "എല്ലാം",
+        servicesHeading: "എല്ലാവിധ വാഹനങ്ങൾക്കും അടിയന്തര സർവീസുകൾ.",
+        servicesSubtitle: "രാത്രി യാത്രയിൽ എന്ത് പ്രശ്നമുണ്ടായാലും തൊട്ടടുത്തുള്ള മെക്കാനിക്കിനെ മിനിറ്റുകൾക്കകം കണ്ടെത്താം.",
+        viewWorkers: "വർക്കർമാരെ കാണുക",
+        registerCta: (fee) => `രജിസ്റ്റർ ചെയ്യുക (₹${fee})`,
+        dirHeading: "ലഭ്യമായ വർക്കർമാരുടെ ലിസ്റ്റ്",
+        dirSub: "വിഭാഗമോ സ്ഥലമോ തിരഞ്ഞെടുത്ത് ഉടൻ വിളിക്കുകയോ WhatsApp + GPS അയയ്ക്കുകയോ ചെയ്യാം.",
+        searchPh: "ചേർത്തല, അമ്പലപ്പുഴ, കായംകുളം...",
+        call: "വിളിക്കുക",
+        backup: "ബാക്കപ്പ്",
+        waGps: "WhatsApp + GPS",
+        reportIssue: "ഫോൺ എടുത്തില്ല / നമ്പർ തെറ്റാണ്",
+        daysLeft: "ദിവസം ബാക്കി",
+        active: "Active",
+        expiringSoon: "Expiring Soon",
+        expired: "Expired",
+        renew: "Renew +45 Days",
+        emptyList: "ഈ ഫിൽട്ടറിൽ നിലവിൽ സജീവ നമ്പറുകൾ ലഭ്യമല്ല.",
+        helpHeading: "രാത്രി തുണ ഹെൽപ്പ് ഡെസ്ക് — ലളിതം, സുരക്ഷിതം",
+        step1: "ജില്ലയും സർവീസും തിരഞ്ഞെടുക്കുക",
+        step2: "തൊട്ടടുത്തുള്ള ആളിലേക്ക് വിളിക്കുക",
+        step3: "WhatsApp ലൊക്കേഷൻ പങ്കിടുക",
+        sosTitle: "അടിയന്തര SOS നമ്പറുകൾ",
+        ambulance: "ആംബുലൻസ്",
+        fire: "ഫയർ ഫോഴ്സ്",
+        police: "പോലീസ്",
+        highway: "ഹൈവേ പട്രോൾ",
+        adminDirect: "അഡ്മിൻ ഡയറക്ട് കോൾ",
+        regHeading: "വർക്കർ / വർക്ക്‌ഷോപ്പ് രജിസ്ട്രേഷൻ",
+        regSub: "വിവരങ്ങൾ നൽകി Google Pay വഴി ഫീസ് അടച്ച ശേഷം UTR നമ്പർ അഡ്മിൻ WhatsApp-ലേക്ക് അയയ്ക്കുക.",
+        daysUnit: "ദിവസം",
+        payGpay: "Google Pay വഴി അടയ്ക്കുക",
+        sendUtrWa: "WhatsApp-ൽ UTR അയയ്ക്കുക",
+        addListing: "ലിസ്റ്റിൽ ചേർക്കുക",
+        copiedGpay: "Google Pay നമ്പർ പകർത്തി.",
+        gpsFallback: "GPS ലഭ്യമായില്ല; ലൊക്കേഷൻ ലിങ്ക് ഇല്ലാതെ WhatsApp തുറക്കുന്നു.",
+        modalTitle: "സെറ്റിംഗ്സ്",
+        modalSub: "അഡ്മിൻ പാനൽ",
+        pinLabel: "അഡ്മിൻ പിൻ",
+        unlock: "തുറക്കുക",
+        pinInvalid: "വീണ്ടും ശ്രമിക്കുക.",
+        saved: "മാറ്റങ്ങൾ സേവ് ചെയ്തു.",
+        photoSaved: "ഫോട്ടോ സേവ് ചെയ്തു."
+      },
+      en: {
+        brandSub: (h) => `Night Emergency Assistance (${h})`,
+        navHome: "Home",
+        navServices: "Services",
+        navDistricts: "Districts",
+        navPartners: "Partners",
+        navAdmin: "Admin",
+        emergencyCall: "Emergency Call",
+        online: "Online",
+        offline: "Offline",
+        heroEyebrow: (h) => `Night-time Emergency Vehicle Support | ${h}`,
+        heroHeadline: "Stranded at night? Stay calm, Rathri Thuna is with you.",
+        heroSubline: "Night-time Emergency Roadside Assistance Across Kerala",
+        heroDesc: "Trusted roadside support from 10 PM to 6 AM for lorry, heavy vehicles, car, bike repair, puncture work, battery service, and towing & recovery across Alappuzha, Ernakulam, and Kottayam.",
+        heroPrimary: "Call for Help",
+        heroSecondary: "Learn More",
+        changePhoto: "Change Photo",
+        districtLabel: "Available Core Districts:",
+        all: "All",
+        servicesHeading: "Emergency services for every vehicle.",
+        servicesSubtitle: "Reach the nearest verified night mechanic within minutes wherever you stop.",
+        viewWorkers: "View Workers",
+        registerCta: (fee) => `Register (₹${fee})`,
+        dirHeading: "Available Night Workers",
+        dirSub: "Filter by vehicle/service or town, call directly, or send live GPS on WhatsApp.",
+        searchPh: "Search Cherthala, Ambalapuzha, Kayamkulam...",
+        call: "Call",
+        backup: "Backup",
+        waGps: "WhatsApp + GPS",
+        reportIssue: "No answer / Wrong number",
+        daysLeft: "days left",
+        active: "Active",
+        expiringSoon: "Expiring Soon",
+        expired: "Expired",
+        renew: "Renew +45 Days",
+        emptyList: "No active listings match this filter.",
+        helpHeading: "Rathri Thuna Help Desk — Simple & Safe",
+        step1: "Select your district and service",
+        step2: "Call the nearest available worker",
+        step3: "Share your WhatsApp location",
+        sosTitle: "Emergency SOS Numbers",
+        ambulance: "Ambulance",
+        fire: "Fire Force",
+        police: "Police",
+        highway: "Highway Patrol",
+        adminDirect: "Admin Direct Call",
+        regHeading: "Worker / Workshop Registration",
+        regSub: "Enter details, pay via Google Pay, and send your UTR number to admin WhatsApp.",
+        daysUnit: "days",
+        payGpay: "Pay via Google Pay",
+        sendUtrWa: "Send UTR on WhatsApp",
+        addListing: "Add Listing",
+        copiedGpay: "Google Pay number copied.",
+        gpsFallback: "GPS unavailable; opening WhatsApp without coordinates.",
+        modalTitle: "Settings",
+        modalSub: "Admin Panel",
+        pinLabel: "Admin PIN",
+        unlock: "Unlock",
+        pinInvalid: "Please try again.",
+        saved: "Changes saved.",
+        photoSaved: "Photo saved."
+      },
+      hi: {
+        brandSub: (h) => `रात्रि आपातकालीन सहायता (${h})`,
+        navHome: "होम",
+        navServices: "सेवाएं",
+        navDistricts: "जिले",
+        navPartners: "पार्टनर",
+        navAdmin: "एडमिन",
+        emergencyCall: "आपातकालीन कॉल",
+        online: "Online",
+        offline: "Offline",
+        heroEyebrow: (h) => `रात्रि आपातकालीन वाहन सहायता | ${h}`,
+        heroHeadline: "रात में रास्ते में फंस जाएं तो घबराएं नहीं, रात्रि तुण साथ है।",
+        heroSubline: "Night-time Emergency Roadside Assistance Across Kerala",
+        heroDesc: "लॉरी, हेवी वाहन, कार, बाइक रिपेयर, पंक्चर, बैटरी और टोइंग व रिकवरी के लिए रात 10 से सुबह 6 बजे तक विश्वसनीय सहायता। अलप्पुझा • एर्नाकुलम • कोट्टायम।",
+        heroPrimary: "सहायता कॉल करें",
+        heroSecondary: "जानकारी देखें",
+        changePhoto: "फोटो बदलें",
+        districtLabel: "उपलब्ध प्रमुख जिले:",
+        all: "सभी",
+        servicesHeading: "सभी वाहनों के लिए आपातकालीन सेवाएं।",
+        servicesSubtitle: "रात की यात्रा में किसी भी समस्या पर नजदीकी मैकेनिक से तुरंत जुड़ें।",
+        viewWorkers: "वर्कर देखें",
+        registerCta: (fee) => `रजिस्टर करें (₹${fee})`,
+        dirHeading: "उपलब्ध वर्कर सूची",
+        dirSub: "श्रेणी या शहर चुनें, सीधे कॉल करें या WhatsApp पर लाइव GPS भेजें।",
+        searchPh: "चेर्तला, अंबलपुझा, कायमकुलम खोजें...",
+        call: "कॉल करें",
+        backup: "बैकअप",
+        waGps: "WhatsApp + GPS",
+        reportIssue: "कॉल नहीं उठा / गलत नंबर",
+        daysLeft: "दिन शेष",
+        active: "Active",
+        expiringSoon: "Expiring Soon",
+        expired: "Expired",
+        renew: "Renew +45 Days",
+        emptyList: "इस फ़िल्टर में कोई सक्रिय नंबर उपलब्ध नहीं है।",
+        helpHeading: "രാത്രി തുണ हेल्प डेस्क — सरल और सुरक्षित",
+        step1: "जिला और सेवा चुनें",
+        step2: "नजदीकी उपलब्ध वर्कर को कॉल करें",
+        step3: "WhatsApp लोकेशन साझा करें",
+        sosTitle: "आपातकालीन SOS नंबर",
+        ambulance: "एम्बुलेंस",
+        fire: "फायर फोर्स",
+        police: "पुलिस",
+        highway: "हाईवे पेट्रोल",
+        adminDirect: "एडमिन डायरेक्ट कॉल",
+        regHeading: "वर्कर / वर्कशॉप पंजीकरण",
+        regSub: "विवरण भरें, Google Pay से भुगतान करें और UTR नंबर एडमिन WhatsApp पर भेजें।",
+        daysUnit: "दिन",
+        payGpay: "Google Pay से भुगतान करें",
+        sendUtrWa: "WhatsApp पर UTR भेजें",
+        addListing: "लिस्ट में जोड़ें",
+        copiedGpay: "Google Pay नंबर कॉपी हो गया।",
+        gpsFallback: "GPS उपलब्ध नहीं है; बिना कोऑर्डिनेट्स के WhatsApp खुल रहा है।",
+        modalTitle: "सेटिंग्स",
+        modalSub: "एडमिन पैनल",
+        pinLabel: "एडमिन पिन",
+        unlock: "खोलें",
+        pinInvalid: "कृपया पुनः प्रयास करें।",
+        saved: "बदलाव सहेजे गए।",
+        photoSaved: "फोटो सहेजा गया।"
+      }
+    };
+
+    function readJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {
+        // Ignore storage read issues
+      }
+      return fallback;
+    }
+
+    function writeJson(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {
+        // Ignore storage write issues
+      }
+    }
+
+    function getStoredPin() {
+      const defaultCode = atob("MjIzMw==");
+      try {
+        const current = localStorage.getItem(STORAGE_PIN);
+        if (!current || current === atob("MTIzNA==")) {
+          localStorage.setItem(STORAGE_PIN, defaultCode);
+          return defaultCode;
+        }
+        return current.trim();
+      } catch (e) {
+        return defaultCode;
+      }
+    }
+
+    function updateStoredPin(nextPin) {
+      try {
+        if (nextPin && nextPin.trim()) {
+          localStorage.setItem(STORAGE_PIN, nextPin.trim());
+        }
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    function esc(val) {
+      return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function toWaNumber(phone) {
+      const digits = String(phone || "").replace(/\D/g, "");
+      if (digits.length === 10) return `91${digits}`;
+      return digits || "917356250424";
+    }
+
+    function formatGpayLabel(raw) {
+      const val = String(raw || "").trim();
+      const digits = val.replace(/\D/g, "");
+      if (digits.length === 10) {
+        return `+91 ${digits.slice(0, 5)} ${digits.slice(5)} (${digits})`;
+      }
+      return val || "+91 73562 50424 (7356250424)";
+    }
+
+    function computeValidity(worker) {
+      const cycle = Number(worker.validityDays || state.config.listingDays || 45);
+      const joined = worker.joinedDate ? new Date(`${worker.joinedDate}T00:00:00`) : new Date();
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const expiresAt = new Date(joined.getTime() + cycle * 86400000);
+      const remainingDays = Math.ceil((expiresAt.getTime() - today.getTime()) / 86400000);
+      let status = "active";
+      if (remainingDays < 0) status = "expired";
+      else if (remainingDays <= 7) status = "expiring";
+      return {
+        remainingDays,
+        expiryDate: expiresAt.toISOString().slice(0, 10),
+        status
+      };
+    }
+
+    migrateLegacyUpi();
+
+    const state = {
+      lang: "ml",
+      district: "all",
+      selectedCats: [],
+      searchQuery: "",
+      uploadedHero: "",
+      uploadedRecovery: "",
+      config: (() => {
+        const merged = { ...DEFAULT_CONFIG, ...readJson(STORAGE_CONFIG, {}) };
+        if (!merged.googlePayNumber || /rathrithuna@/i.test(String(merged.googlePayNumber))) {
+          merged.googlePayNumber = "7356250424";
+          writeJson(STORAGE_CONFIG, merged);
+        }
+        return merged;
+      })(),
+      workers: (() => {
+        const saved = readJson(STORAGE_WORKERS, null);
+        return Array.isArray(saved) && saved.length ? saved : [...SEED_WORKERS];
+      })(),
+      sync: {
+        projectId: "",
+        collection: "rathri_thuna_workers",
+        apiKey: "",
+        idToken: "",
+        status: "Local Cache",
+        ...readJson(STORAGE_SYNC, {})
+      },
+      regCats: ["car", "puncture"],
+      adminCats: ["car", "puncture"],
+      unlocked: false,
+      installPrompt: null
+    };
+
+    getStoredPin();
+
+    let toastTimer = null;
+    function showToast(message) {
+      const box = document.getElementById("toastBox");
+      box.textContent = message;
+      box.classList.remove("hidden");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add("hidden"), 3400);
+    }
+
+    function copyString(text) {
+      const el = document.createElement("textarea");
+      el.value = text;
+      el.style.position = "fixed";
+      el.style.opacity = "0";
+      document.body.appendChild(el);
+      el.select();
+      try {
+        document.execCommand("copy");
+      } catch (e) {
+        // Ignore clipboard restrictions
+      }
+      document.body.removeChild(el);
+    }
+
+    function langField(item) {
+      return item[state.lang] || item.ml || item.en;
+    }
+
+    function applyAccent(hex) {
+      const valid = /^#[0-9a-fA-F]{6}$/.test(hex) ? hex : "#48CAE4";
+      document.querySelectorAll("[data-accent-bg]").forEach((el) => {
+        el.style.backgroundColor = valid;
+      });
+      document.querySelectorAll("[data-accent-text]").forEach((el) => {
+        el.style.color = valid;
+      });
+      document.querySelectorAll("[data-accent-fill]").forEach((el) => {
+        el.setAttribute("fill", valid);
+      });
+      document.querySelectorAll("[data-accent-stroke]").forEach((el) => {
+        el.setAttribute("stroke", valid);
+      });
+    }
+
+    // Load & display real photographic image slots (hero.png / recovery.png or uploaded Data URL)
+    function applyPhotoSlots() {
+      const heroImg = document.getElementById("heroImg");
+      const heroFallback = document.getElementById("heroFallbackFrame");
+      const heroSrc = state.uploadedHero || (state.config.heroPhotoSrc || "hero.png").trim();
+      heroFallback.classList.add("hidden");
+      heroImg.classList.remove("hidden");
+      heroImg.onload = () => {
+        heroFallback.classList.add("hidden");
+        heroImg.classList.remove("hidden");
+      };
+      heroImg.onerror = () => {
+        heroImg.classList.add("hidden");
+        heroFallback.classList.remove("hidden");
+      };
+      heroImg.src = heroSrc;
+
+      const recImg = document.getElementById("recoveryImg");
+      const recFallback = document.getElementById("recoveryFallbackFrame");
+      const recSrc = state.uploadedRecovery || (state.config.recoveryPhotoSrc || "recovery.png").trim();
+      recFallback.classList.add("hidden");
+      recImg.classList.remove("hidden");
+      recImg.onload = () => {
+        recFallback.classList.add("hidden");
+        recImg.classList.remove("hidden");
+      };
+      recImg.onerror = () => {
+        recImg.classList.add("hidden");
+        recFallback.classList.remove("hidden");
+      };
+      recImg.src = recSrc;
+    }
+
+    function handlePhotoFile(slotKey, file) {
+      if (!file || !file.type || !file.type.startsWith("image/")) return;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        const dataUrl = String(reader.result || "");
+        if (!dataUrl) return;
+        if (slotKey === "hero") state.uploadedHero = dataUrl;
+        else state.uploadedRecovery = dataUrl;
+        await saveStoredPhoto(slotKey, dataUrl);
+        applyPhotoSlots();
+        showToast(I18N[state.lang].photoSaved);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function wireDropzone(zoneId, slotKey) {
+      const zone = document.getElementById(zoneId);
+      ["dragenter", "dragover"].forEach((evt) => {
+        zone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          zone.classList.add("ring-2", "ring-[#48CAE4]");
+        });
+      });
+      ["dragleave", "drop"].forEach((evt) => {
+        zone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          zone.classList.remove("ring-2", "ring-[#48CAE4]");
+        });
+      });
+      zone.addEventListener("drop", (e) => {
+        const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (file) handlePhotoFile(slotKey, file);
+      });
+    }
+
+    // PWA Manifest & inline Service Worker
+    function setupPwa() {
+      try {
+        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#07131E"/><path d="M124 36A60 60 0 1 0 156 134A49 49 0 1 1 124 36Z" fill="#48CAE4"/><text x="68" y="118" fill="#07131E" font-size="48" font-weight="800" font-family="sans-serif">RT</text></svg>`;
+        const iconUri = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(iconSvg)}`;
+        const manifest = {
+          name: "രാത്രി തുണ | Rathri Thuna",
+          short_name: "രാത്രി തുണ",
+          start_url: "./",
+          display: "standalone",
+          background_color: "#07131E",
+          theme_color: "#07131E",
+          icons: [{ src: iconUri, sizes: "192x192", type: "image/svg+xml" }]
+        };
+        document.getElementById("dynamicManifestLink").href = URL.createObjectURL(
+          new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" })
+        );
+      } catch (e) {
+        // Ignore Blob URL restrictions
+      }
+
+      try {
+        if ("serviceWorker" in navigator) {
+          const swScript = `
+            const CACHE = "rathri-thuna-v4";
+            self.addEventListener("install", (e) => e.waitUntil(self.skipWaiting()));
+            self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
+            self.addEventListener("fetch", (e) => {
+              if (e.request.method !== "GET") return;
+              e.respondWith(
+                fetch(e.request)
+                  .then((r) => {
+                    const copy = r.clone();
+                    caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
+                    return r;
+                  })
+                  .catch(() => caches.match(e.request))
+              );
+            });
+          `;
+          navigator.serviceWorker
+            .register(URL.createObjectURL(new Blob([swScript], { type: "text/javascript" })))
+            .catch(() => {});
+        }
+      } catch (e) {
+        // Ignore unsupported Service Worker context
+      }
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        state.installPrompt = e;
+        const btn = document.getElementById("installPwaBtn");
+        btn.classList.remove("hidden");
+        btn.classList.add("inline-flex");
+      });
+
+      window.addEventListener("online", updateNetworkStatus);
+      window.addEventListener("offline", updateNetworkStatus);
+      updateNetworkStatus();
+    }
+
+    function updateNetworkStatus() {
+      const t = I18N[state.lang];
+      const online = navigator.onLine;
+      document.getElementById("networkText").textContent = online ? t.online : t.offline;
+      document.getElementById("networkDot").className = `w-1.5 h-1.5 rounded-full ${
+        online ? "bg-emerald-400" : "bg-amber-400"
+      }`;
+    }
+
+    // One-tap WhatsApp + GPS coordinates share
+    function sendWhatsappGps(worker) {
+      const t = I18N[state.lang];
+      const targetPhone = toWaNumber(worker.phone);
+      const chosenCats = state.selectedCats.length
+        ? state.selectedCats
+        : worker.categories || [];
+      const catNames = chosenCats
+        .map((id) => {
+          const found = CATEGORIES.find((c) => c.id === id);
+          return found ? langField(found) : id;
+        })
+        .join(", ");
+
+      const launch = (mapsLink) => {
+        const lines = [
+          `രാത്രി തുണ സഹായം (${worker.name})`,
+          `വാഹനം / സർവീസ്: ${catNames || "Roadside Help"}`,
+          mapsLink ? `Live GPS: ${mapsLink}` : "Live GPS: ലഭ്യമായില്ല, ദയവായി തിരിച്ചു വിളിക്കുക."
+        ];
+        window.open(`https://wa.me/${targetPhone}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener,noreferrer");
+      };
+
+      if (!navigator.geolocation) {
+        showToast(t.gpsFallback);
+        launch("");
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const link = `https://maps.google.com/?q=${pos.coords.latitude.toFixed(6)},${pos.coords.longitude.toFixed(6)}`;
+          launch(link);
+        },
+        () => {
+          showToast(t.gpsFallback);
+          launch("");
+        },
+        { enableHighAccuracy: true, timeout: 6000, maximumAge: 60000 }
+      );
+    }
+
+    // Cloud Firestore v1 REST API Sync
+    function firestoreHeaders() {
+      const headers = { "Content-Type": "application/json" };
+      if (state.sync.idToken && state.sync.idToken.trim()) {
+        headers.Authorization = `Bearer ${state.sync.idToken.trim()}`;
+      }
+      return headers;
+    }
+
+    async function pushToFirestore() {
+      if (!state.sync.projectId.trim()) {
+        showToast("Enter Project ID first.");
+        return;
+      }
+      try {
+        const proj = encodeURIComponent(state.sync.projectId.trim());
+        const col = encodeURIComponent((state.sync.collection || "rathri_thuna_workers").trim());
+        const keyQ = state.sync.apiKey.trim() ? `?key=${encodeURIComponent(state.sync.apiKey.trim())}` : "";
+        for (const w of state.workers) {
+          const url = `https://firestore.googleapis.com/v1/projects/${proj}/databases/(default)/documents/${col}/${encodeURIComponent(w.id)}${keyQ}`;
+          const res = await fetch(url, {
+            method: "PATCH",
+            headers: firestoreHeaders(),
+            body: JSON.stringify({
+              fields: {
+                workerJson: { stringValue: JSON.stringify(w) },
+                updatedAt: { stringValue: new Date().toISOString() }
+              }
+            })
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        }
+        state.sync.status = `Pushed (${new Date().toLocaleTimeString()})`;
+        writeJson(STORAGE_SYNC, state.sync);
+        document.getElementById("syncStatusPill").textContent = state.sync.status;
+        showToast("Workers pushed to Cloud Firestore.");
+      } catch (err) {
+        state.sync.status = "Local Cache (Offline)";
+        writeJson(STORAGE_SYNC, state.sync);
+        document.getElementById("syncStatusPill").textContent = state.sync.status;
+        showToast("Firestore push failed; saved locally.");
+      }
+    }
+
+    async function pullFromFirestore() {
+      if (!state.sync.projectId.trim()) {
+        showToast("Enter Project ID first.");
+        return;
+      }
+      try {
+        const proj = encodeURIComponent(state.sync.projectId.trim());
+        const col = encodeURIComponent((state.sync.collection || "rathri_thuna_workers").trim());
+        const keyQ = state.sync.apiKey.trim() ? `?key=${encodeURIComponent(state.sync.apiKey.trim())}` : "";
+        const res = await fetch(
+          `https://firestore.googleapis.com/v1/projects/${proj}/databases/(default)/documents/${col}${keyQ}`,
+          { method: "GET", headers: firestoreHeaders() }
+        );
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        const docs = Array.isArray(json.documents) ? json.documents : [];
+        const items = docs
+          .map((d) => {
+            const raw = d.fields && d.fields.workerJson && d.fields.workerJson.stringValue;
+            return raw ? JSON.parse(raw) : null;
+          })
+          .filter(Boolean);
+        if (items.length) {
+          state.workers = items;
+          writeJson(STORAGE_WORKERS, state.workers);
+        }
+        state.sync.status = `Pulled (${new Date().toLocaleTimeString()})`;
+        writeJson(STORAGE_SYNC, state.sync);
+        renderAll();
+        showToast("Workers pulled from Cloud Firestore.");
+      } catch (err) {
+        state.sync.status = "Local Cache (Offline)";
+        writeJson(STORAGE_SYNC, state.sync);
+        document.getElementById("syncStatusPill").textContent = state.sync.status;
+        showToast("Using local cached workers.");
+      }
+    }
+
+    function renderDistrictStrip() {
+      const t = I18N[state.lang];
+      const bar = document.getElementById("heroDistrictStrip");
+      const pills = [
+        { id: "all", label: t.all },
+        ...DISTRICTS.map((d) => ({ id: d.id, label: langField(d) }))
+      ];
+      bar.innerHTML = pills
+        .map((p) => {
+          const active = state.district === p.id;
+          return `
+            <button type="button" data-dist="${esc(p.id)}" class="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold border transition ${
+              active
+                ? "bg-[#48CAE4] text-[#07131E] border-transparent shadow"
+                : "bg-[#0C1F2E] text-[#C8E7F2] border-[#48CAE4]/25 hover:border-[#48CAE4]/60"
+            }" ${active ? 'data-accent-bg="true"' : ""}>
+              <svg class="w-3.5 h-3.5 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0Z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>${esc(p.label)}</span>
+            </button>
+          `;
+        })
+        .join("");
+
+      bar.querySelectorAll("button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.district = btn.dataset.dist;
+          renderAll();
+        });
+      });
+    }
+
+    function renderServiceShowcase() {
+      const grid = document.getElementById("serviceShowcaseGrid");
+      grid.innerHTML = SHOWCASE_CARDS.map((card) => {
+        const title = state.lang === "en" ? card.enTitle : state.lang === "hi" ? card.hiTitle : card.mlTitle;
+        const desc = state.lang === "en" ? card.enDesc : state.lang === "hi" ? card.hiDesc : card.mlDesc;
+        const cardStyle =
+          card.style === "amber"
+            ? "bg-gradient-to-b from-[#F59E0B]/25 via-[#EA580C]/15 to-[#0C1F2E] border-[#F59E0B]/70 shadow-lg shadow-amber-950/30"
+            : card.style === "teal"
+              ? "bg-gradient-to-b from-[#48CAE4]/22 to-[#0C1F2E] border-[#48CAE4]/70 shadow-lg shadow-cyan-950/30"
+              : "bg-[#0C1F2E] border-[#48CAE4]/20 hover:border-[#48CAE4]/50";
+        const iconColor = card.style === "amber" ? "text-[#F59E0B]" : card.style === "teal" ? "text-[#48CAE4]" : "text-[#94BDCE]";
+
+        return `
+          <button type="button" data-showcase-cats="${esc(card.filterCats.join(","))}" class="text-left rounded-2xl border p-5 flex flex-col justify-between gap-4 transition hover:-translate-y-0.5 ${cardStyle}">
+            <div class="w-10 h-10 rounded-xl bg-[#07131E]/80 border border-white/10 flex items-center justify-center ${iconColor}">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                ${card.icon}
+              </svg>
+            </div>
+            <div class="space-y-1.5">
+              <h3 class="text-sm sm:text-base font-bold text-white leading-snug">${esc(title)}</h3>
+              <p class="text-xs text-[#9CBFD0] leading-relaxed">${esc(desc)}</p>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.selectedCats = btn.dataset.showcaseCats.split(",").filter(Boolean);
+          renderCategoryChipBar();
+          renderWorkers();
+          applyAccent(state.config.accentColor);
+          document.getElementById("directorySection").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+    }
+
+    function renderCategoryChipBar() {
+      const t = I18N[state.lang];
+      const bar = document.getElementById("categoryChipBar");
+      const allActive = state.selectedCats.length === 0;
+      const chips = [
+        `<button type="button" data-cat-chip="all" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${
+          allActive
+            ? "bg-[#48CAE4] text-[#07131E] border-transparent"
+            : "bg-[#07131E] text-[#C8E7F2] border-[#48CAE4]/25 hover:border-[#48CAE4]/60"
+        }" ${allActive ? 'data-accent-bg="true"' : ""}>${esc(t.all)}</button>`
+      ];
+
+      CATEGORIES.forEach((cat) => {
+        const active = state.selectedCats.includes(cat.id);
+        chips.push(
+          `<button type="button" data-cat-chip="${esc(cat.id)}" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${
+            active
+              ? "bg-[#48CAE4] text-[#07131E] border-transparent"
+              : "bg-[#07131E] text-[#C8E7F2] border-[#48CAE4]/25 hover:border-[#48CAE4]/60"
+          }" ${active ? 'data-accent-bg="true"' : ""}>${esc(langField(cat))}</button>`
+        );
+      });
+
+      bar.innerHTML = chips.join("");
+      bar.querySelectorAll("button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const cid = btn.dataset.catChip;
+          if (cid === "all") {
+            state.selectedCats = [];
+          } else {
+            state.selectedCats = state.selectedCats.includes(cid)
+              ? state.selectedCats.filter((x) => x !== cid)
+              : [...state.selectedCats, cid];
+          }
+          renderCategoryChipBar();
+          renderWorkers();
+          applyAccent(state.config.accentColor);
+        });
+      });
+    }
+
+    function renderWorkers() {
+      const t = I18N[state.lang];
+      const q = state.searchQuery.trim().toLowerCase();
+      const filtered = state.workers.filter((w) => {
+        const val = computeValidity(w);
+        if (val.status === "expired" && !state.config.overrideExpiredPublic) return false;
+        if (state.district !== "all" && w.district !== state.district) return false;
+        if (state.selectedCats.length > 0) {
+          const wCats = w.categories || [];
+          if (!state.selectedCats.some((c) => wCats.includes(c))) return false;
+        }
+        if (q) {
+          const text = `${w.name} ${w.area} ${w.phone} ${w.backupPhone || ""}`.toLowerCase();
+          if (!text.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const grid = document.getElementById("workersGrid");
+      const notice = document.getElementById("emptyWorkersNotice");
+      if (!filtered.length) {
+        grid.innerHTML = "";
+        notice.textContent = t.emptyList;
+        notice.classList.remove("hidden");
+        return;
+      }
+
+      notice.classList.add("hidden");
+      grid.innerHTML = filtered
+        .map((w) => {
+          const dist = DISTRICTS.find((d) => d.id === w.district) || DISTRICTS[0];
+          const val = computeValidity(w);
+          const validityClass =
+            val.status === "expired"
+              ? "bg-rose-950/90 text-rose-200 border-rose-500/40"
+              : val.status === "expiring"
+                ? "bg-amber-950/90 text-amber-200 border-amber-500/40"
+                : "bg-emerald-950/80 text-emerald-200 border-emerald-500/35";
+          const validityLabel = val.status === "expired" ? t.expired : `${val.remainingDays} ${t.daysLeft}`;
+
+          const tags = (w.categories || [])
+            .map((cid) => {
+              const cat = CATEGORIES.find((c) => c.id === cid);
+              return cat
+                ? `<span class="px-2 py-0.5 rounded-lg bg-[#0C1F2E] border border-[#48CAE4]/25 text-[#9BE3F2] text-[11px] font-medium">${esc(langField(cat))}</span>`
+                : "";
+            })
+            .join("");
+
+          const reportMsg = encodeURIComponent(
+            `രാത്രി തുണ റിപ്പോർട്ട്: ${w.name} (${w.phone}) - ഫോൺ എടുത്തില്ല / നമ്പർ തെറ്റാണ്.`
+          );
+          const reportHref = `https://wa.me/${toWaNumber(state.config.adminWhatsapp)}?text=${reportMsg}`;
+
+          return `
+            <article class="rounded-2xl bg-[#07131E] border border-[#48CAE4]/25 p-4 flex flex-col justify-between gap-4 shadow-md">
+              <div class="space-y-2">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h4 class="text-sm sm:text-base font-bold text-white leading-snug">${esc(w.name)}</h4>
+                    <p class="text-xs text-[#94BDCE] mt-0.5">${esc(langField(dist))} • ${esc(w.area)}</p>
+                    <p class="text-[11px] text-[#759FB2] mt-0.5">${esc(w.hours || state.config.serviceHours)}</p>
+                  </div>
+                  <span class="shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-semibold ${validityClass}">${esc(validityLabel)}</span>
+                </div>
+                <div class="flex flex-wrap gap-1.5">${tags}</div>
+              </div>
+
+              <div class="space-y-2 pt-2 border-t border-[#48CAE4]/20">
+                <div class="flex flex-wrap items-center gap-2">
+                  <a href="tel:${esc(w.phone)}" class="flex-1 text-center rounded-xl bg-[#48CAE4] hover:opacity-90 text-[#07131E] font-bold text-xs py-2.5 px-3 transition" data-accent-bg="true">
+                    ${esc(t.call)}: ${esc(w.phone)}
+                  </a>
+                  ${
+                    w.backupPhone
+                      ? `<a href="tel:${esc(w.backupPhone)}" class="rounded-xl bg-[#0C1F2E] hover:bg-[#15344B] border border-[#48CAE4]/30 text-[#D8F4FB] font-semibold text-xs py-2.5 px-3 transition">${esc(t.backup)}: ${esc(w.backupPhone)}</a>`
+                      : ""
+                  }
+                </div>
+                <button type="button" data-gps-worker="${esc(w.id)}" class="w-full rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 font-semibold text-xs py-2 px-3 transition">
+                  ${esc(t.waGps)}
+                </button>
+                <a href="${reportHref}" target="_blank" rel="noopener noreferrer" class="block text-center rounded-xl bg-[#0C1F2E] hover:bg-[#15344B] border border-white/10 text-[#9CBFD0] text-[11px] font-medium py-1.5 px-2.5 transition">
+                  ${esc(t.reportIssue)}
+                </a>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      grid.querySelectorAll("[data-gps-worker]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const worker = state.workers.find((item) => item.id === btn.dataset.gpsWorker);
+          if (worker) sendWhatsappGps(worker);
+        });
+      });
+    }
+
+    function renderSosSections() {
+      const t = I18N[state.lang];
+      const c = state.config;
+      const entries = [
+        { label: t.ambulance, num: c.sosAmbulance },
+        { label: t.fire, num: c.sosFire },
+        { label: t.police, num: c.sosPolice },
+        { label: t.highway, num: c.sosHighway }
+      ];
+      document.getElementById("sosGrid").innerHTML = entries
+        .map(
+          (item) => `
+          <a href="tel:${esc(item.num)}" class="rounded-2xl bg-[#07131E] hover:bg-[#122D42] border border-[#48CAE4]/25 px-3.5 py-2.5 flex flex-col justify-between transition">
+            <span class="text-[11px] text-[#94BDCE]">${esc(item.label)}</span>
+            <span class="text-base sm:text-lg font-extrabold font-mono text-white">${esc(item.num)}</span>
+          </a>
+        `
+        )
+        .join("");
+
+      const adminDigits = String(c.adminWhatsapp || "7356250424").replace(/\D/g, "").slice(-10);
+      const drawerEntries = [...entries, { label: t.adminDirect, num: adminDigits }];
+      document.getElementById("sosDrawerList").innerHTML = drawerEntries
+        .map(
+          (item) => `
+          <a href="tel:${esc(item.num)}" class="rounded-2xl bg-[#07131E] hover:bg-[#133046] border border-[#48CAE4]/30 px-4 py-3 flex items-center justify-between transition">
+            <span class="text-sm font-semibold text-[#D8F4FB]">${esc(item.label)}</span>
+            <span class="font-mono text-base font-extrabold text-[#F59E0B]">${esc(item.num)}</span>
+          </a>
+        `
+        )
+        .join("");
+    }
+
+    function renderCategoryPickers() {
+      const regWrap = document.getElementById("regCatPicker");
+      regWrap.innerHTML = CATEGORIES.map((c) => {
+        const active = state.regCats.includes(c.id);
+        return `<button type="button" data-reg-cat="${esc(c.id)}" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${
+          active
+            ? "bg-[#48CAE4] text-[#07131E] border-transparent"
+            : "bg-[#07131E] text-[#C8E7F2] border-[#48CAE4]/25"
+        }" ${active ? 'data-accent-bg="true"' : ""}>${esc(langField(c))}</button>`;
+      }).join("");
+      regWrap.querySelectorAll("button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.regCat;
+          state.regCats = state.regCats.includes(id)
+            ? state.regCats.filter((x) => x !== id)
+            : [...state.regCats, id];
+          renderCategoryPickers();
+          applyAccent(state.config.accentColor);
+        });
+      });
+
+      const admWrap = document.getElementById("adminCatPicker");
+      admWrap.innerHTML = CATEGORIES.map((c) => {
+        const active = state.adminCats.includes(c.id);
+        return `<button type="button" data-adm-cat="${esc(c.id)}" class="px-2.5 py-1 rounded-lg text-xs font-semibold border transition ${
+          active
+            ? "bg-[#48CAE4] text-[#07131E] border-transparent"
+            : "bg-[#0C1F2E] text-[#C8E7F2] border-[#48CAE4]/25"
+        }" ${active ? 'data-accent-bg="true"' : ""}>${esc(langField(c))}</button>`;
+      }).join("");
+      admWrap.querySelectorAll("button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.admCat;
+          state.adminCats = state.adminCats.includes(id)
+            ? state.adminCats.filter((x) => x !== id)
+            : [...state.adminCats, id];
+          renderCategoryPickers();
+          applyAccent(state.config.accentColor);
+        });
+      });
+    }
+
+    function populateDistrictDropdowns() {
+      const options = DISTRICTS.map((d) => `<option value="${esc(d.id)}">${esc(langField(d))}</option>`).join("");
+      const regSel = document.getElementById("regDistrict");
+      const admSel = document.getElementById("adminWDistrict");
+      const prevReg = regSel.value;
+      const prevAdm = admSel.value;
+      regSel.innerHTML = options;
+      admSel.innerHTML = options;
+      if (prevReg) regSel.value = prevReg;
+      if (prevAdm) admSel.value = prevAdm;
+    }
+
+    function renderAdminWorkers() {
+      const t = I18N[state.lang];
+      const list = document.getElementById("adminWorkersList");
+      document.getElementById("overrideExpiredToggle").checked = Boolean(state.config.overrideExpiredPublic);
+
+      list.innerHTML = state.workers
+        .map((w) => {
+          const dist = DISTRICTS.find((d) => d.id === w.district) || DISTRICTS[0];
+          const val = computeValidity(w);
+          const badgeStyle =
+            val.status === "expired"
+              ? "bg-rose-950/90 text-rose-200 border-rose-500/40"
+              : val.status === "expiring"
+                ? "bg-amber-950/90 text-amber-200 border-amber-500/40"
+                : "bg-emerald-950/80 text-emerald-200 border-emerald-500/40";
+          const badgeText =
+            val.status === "expired" ? t.expired : val.status === "expiring" ? t.expiringSoon : t.active;
+
+          return `
+            <div class="rounded-2xl bg-[#07131E] border border-[#48CAE4]/25 p-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-sm font-bold text-white">${esc(w.name)}</span>
+                  <span class="rounded-full border px-2 py-0.5 text-[10px] font-semibold ${badgeStyle}">${esc(badgeText)}</span>
+                </div>
+                <p class="text-xs text-[#94BDCE]">${esc(langField(dist))} • ${esc(w.area)} • ${esc(w.phone)}${w.backupPhone ? ` / ${esc(w.backupPhone)}` : ""}</p>
+                <p class="text-[11px] text-[#759FB2]">${esc(w.hours || state.config.serviceHours)} • Joined: ${esc(w.joinedDate || "")} • Exp: ${esc(val.expiryDate)}</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                <button type="button" data-renew="${esc(w.id)}" class="rounded-lg bg-[#48CAE4] text-[#07131E] text-xs font-bold px-2.5 py-1.5" data-accent-bg="true">${esc(t.renew)}</button>
+                <button type="button" data-edit="${esc(w.id)}" class="rounded-lg bg-[#0C1F2E] border border-[#48CAE4]/30 text-xs font-semibold text-[#D8F4FB] px-2.5 py-1.5">Edit</button>
+                <button type="button" data-delete="${esc(w.id)}" class="rounded-lg bg-rose-950/80 text-xs font-semibold text-rose-200 px-2.5 py-1.5">Delete</button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      list.querySelectorAll("[data-renew]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.workers = state.workers.map((w) =>
+            w.id === btn.dataset.renew
+              ? { ...w, joinedDate: isoDaysAgo(0), validityDays: Number(state.config.listingDays || 45) }
+              : w
+          );
+          writeJson(STORAGE_WORKERS, state.workers);
+          renderAll();
+          showToast(t.saved);
+        });
+      });
+
+      list.querySelectorAll("[data-edit]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const w = state.workers.find((item) => item.id === btn.dataset.edit);
+          if (!w) return;
+          document.getElementById("adminEditId").value = w.id;
+          document.getElementById("adminWName").value = w.name;
+          document.getElementById("adminWDistrict").value = w.district;
+          document.getElementById("adminWArea").value = w.area;
+          document.getElementById("adminWPhone").value = w.phone;
+          document.getElementById("adminWBackup").value = w.backupPhone || "";
+          document.getElementById("adminWHours").value = w.hours || state.config.serviceHours;
+          document.getElementById("adminWJoined").value = w.joinedDate || isoDaysAgo(0);
+          state.adminCats = [...(w.categories || [])];
+          document.getElementById("adminCancelEditBtn").classList.remove("hidden");
+          renderCategoryPickers();
+          applyAccent(state.config.accentColor);
+        });
+      });
+
+      list.querySelectorAll("[data-delete]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.workers = state.workers.filter((item) => item.id !== btn.dataset.delete);
+          writeJson(STORAGE_WORKERS, state.workers);
+          renderAll();
+          showToast(t.saved);
+        });
+      });
+    }
+
+    function populateSettingsForm() {
+      const c = state.config;
+      document.getElementById("cfgSiteName").value = c.siteName;
+      document.getElementById("cfgServiceHours").value = c.serviceHours;
+      document.getElementById("cfgAnnouncementEnabled").checked = Boolean(c.announcementEnabled);
+      document.getElementById("cfgAnnouncementText").value = c.announcementText || "";
+      document.getElementById("cfgFee").value = c.listingFee;
+      document.getElementById("cfgGooglePay").value = c.googlePayNumber;
+      document.getElementById("cfgAdminWa").value = c.adminWhatsapp;
+      document.getElementById("cfgAccent").value = c.accentColor || "#48CAE4";
+      document.getElementById("cfgSosAmbulance").value = c.sosAmbulance;
+      document.getElementById("cfgSosFire").value = c.sosFire;
+      document.getElementById("cfgSosPolice").value = c.sosPolice;
+      document.getElementById("cfgSosHighway").value = c.sosHighway;
+      document.getElementById("cfgHeroImg").value = c.heroPhotoSrc || "hero.png";
+      document.getElementById("cfgRecoveryImg").value = c.recoveryPhotoSrc || "recovery.png";
+
+      document.getElementById("fsProjectId").value = state.sync.projectId || "";
+      document.getElementById("fsCollection").value = state.sync.collection || "rathri_thuna_workers";
+      document.getElementById("fsApiKey").value = state.sync.apiKey || "";
+      document.getElementById("syncStatusPill").textContent = state.sync.status || "Local Cache";
+    }
+
+    function openSettingsModal() {
+      const modal = document.getElementById("settingsModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.getElementById("pinErrorMsg").classList.add("hidden");
+      document.getElementById("adminPinInput").value = "";
+      document.getElementById("adminWJoined").value = isoDaysAgo(0);
+      if (state.unlocked) {
+        document.getElementById("adminPinGate").classList.add("hidden");
+        document.getElementById("adminUnlockedBody").classList.remove("hidden");
+        populateSettingsForm();
+        renderAdminWorkers();
+      } else {
+        document.getElementById("adminPinGate").classList.remove("hidden");
+        document.getElementById("adminUnlockedBody").classList.add("hidden");
+      }
+    }
+
+    function renderAll() {
+      const t = I18N[state.lang];
+      const c = state.config;
+
+      document.documentElement.lang = state.lang;
+      document.title = `${c.siteName} | Rathri Thuna`;
+      document.getElementById("headerBrandTitle").textContent = c.siteName;
+      document.getElementById("headerBrandSubtitle").textContent = t.brandSub(c.serviceHours);
+      document.getElementById("navHome").textContent = t.navHome;
+      document.getElementById("navServices").textContent = t.navServices;
+      document.getElementById("navDistricts").textContent = t.navDistricts;
+      document.getElementById("navPartners").textContent = t.navPartners;
+      document.getElementById("navAdmin").textContent = t.navAdmin;
+      document.getElementById("openSosDrawerBtn").textContent = t.emergencyCall;
+
+      document.getElementById("heroEyebrow").textContent = t.heroEyebrow(c.serviceHours);
+      document.getElementById("heroHeadline").textContent = t.heroHeadline;
+      document.getElementById("heroSubheadline").textContent = t.heroSubline;
+      document.getElementById("heroDescription").textContent = t.heroDesc;
+      document.getElementById("heroPrimaryCtaLabel").textContent = t.heroPrimary;
+      document.getElementById("heroSecondaryCtaLabel").textContent = t.heroSecondary;
+      document.querySelectorAll(".change-photo-label").forEach((el) => {
+        el.textContent = t.changePhoto;
+      });
+
+      document.getElementById("districtStripLabel").textContent = t.districtLabel;
+      document.getElementById("servicesHeading").textContent = t.servicesHeading;
+      document.getElementById("servicesSubtitle").textContent = t.servicesSubtitle;
+      document.getElementById("showcaseViewWorkersBtn").textContent = t.viewWorkers;
+      document.getElementById("showcaseRegisterBtn").textContent = t.registerCta(c.listingFee);
+
+      document.getElementById("directoryHeading").textContent = t.dirHeading;
+      document.getElementById("directorySubheading").textContent = t.dirSub;
+      document.getElementById("searchInput").placeholder = t.searchPh;
+
+      document.getElementById("helpdeskHeading").textContent = t.helpHeading;
+      document.getElementById("step1Text").lastElementChild.textContent = t.step1;
+      document.getElementById("step2Text").lastElementChild.textContent = t.step2;
+      document.getElementById("step3Text").lastElementChild.textContent = t.step3;
+      document.getElementById("sosLabel").textContent = t.sosTitle;
+      document.getElementById("sosDrawerTitle").textContent = t.sosTitle;
+
+      document.getElementById("regHeading").textContent = t.regHeading;
+      document.getElementById("regSubheading").textContent = t.regSub;
+      document.getElementById("regFeeDisplay").textContent = `₹${c.listingFee}`;
+      document.getElementById("regDaysDisplay").textContent = `/ ${c.listingDays} ${t.daysUnit}`;
+      document.getElementById("gpayDisplayText").textContent = formatGpayLabel(c.googlePayNumber);
+      document.getElementById("gpayPayeeSub").textContent = c.payeeName;
+      document.getElementById("gpayPayBtnLabel").textContent = t.payGpay;
+      document.getElementById("sendUtrWaLabel").textContent = t.sendUtrWa;
+      document.getElementById("regSubmitBtn").textContent = t.addListing;
+
+      const payTarget = String(c.googlePayNumber || "7356250424").trim();
+      document.getElementById("gpayDeepLink").href =
+        `upi://pay?pa=${encodeURIComponent(payTarget)}&pn=${encodeURIComponent(c.payeeName)}&am=${encodeURIComponent(c.listingFee)}&cu=INR`;
+
+      document.getElementById("modalHeading").textContent = t.modalTitle;
+      document.getElementById("modalSubheading").textContent = t.modalSub;
+      document.getElementById("adminPinLabel").textContent = t.pinLabel;
+      document.getElementById("pinUnlockBtn").textContent = t.unlock;
+      document.getElementById("footerText").textContent = `© 2026 ${c.siteName} • ${c.serviceHours}`;
+
+      const ann = document.getElementById("announcementBar");
+      if (c.announcementEnabled && c.announcementText.trim()) {
+        ann.textContent = c.announcementText.trim();
+        ann.classList.remove("hidden");
+      } else {
+        ann.classList.add("hidden");
+      }
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        const active = btn.dataset.lang === state.lang;
+        btn.className = `lang-btn px-2 py-1 rounded-lg text-[11px] font-semibold transition ${
+          active ? "bg-[#48CAE4] text-[#07131E]" : "text-[#B8DFEC] hover:text-white"
+        }`;
+        if (active) btn.setAttribute("data-accent-bg", "true");
+        else {
+          btn.removeAttribute("data-accent-bg");
+          btn.style.backgroundColor = "";
+        }
+      });
+
+      applyPhotoSlots();
+      renderDistrictStrip();
+      renderServiceShowcase();
+      renderCategoryChipBar();
+      populateDistrictDropdowns();
+      renderWorkers();
+      renderSosSections();
+      renderCategoryPickers();
+      renderAdminWorkers();
+      updateNetworkStatus();
+      applyAccent(c.accentColor);
+    }
+
+    function wireEvents() {
+      // Language switcher
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.lang = btn.dataset.lang;
+          renderAll();
+        });
+      });
+
+      // Photo pickers & drag-drop zones
+      document.getElementById("heroChangePhotoBtn").addEventListener("click", () => {
+        document.getElementById("heroFileInput").click();
+      });
+      document.getElementById("heroFileInput").addEventListener("change", (e) => {
+        if (e.target.files && e.target.files[0]) handlePhotoFile("hero", e.target.files[0]);
+      });
+      document.getElementById("recoveryChangePhotoBtn").addEventListener("click", () => {
+        document.getElementById("recoveryFileInput").click();
+      });
+      document.getElementById("recoveryFileInput").addEventListener("change", (e) => {
+        if (e.target.files && e.target.files[0]) handlePhotoFile("recovery", e.target.files[0]);
+      });
+      wireDropzone("heroPhotoDropzone", "hero");
+      wireDropzone("recoveryPhotoDropzone", "recovery");
+
+      document.getElementById("settingsUploadHeroBtn").addEventListener("click", () => {
+        document.getElementById("heroFileInput").click();
+      });
+      document.getElementById("settingsResetHeroBtn").addEventListener("click", async () => {
+        state.uploadedHero = "";
+        state.config.heroPhotoSrc = "hero.png";
+        document.getElementById("cfgHeroImg").value = "hero.png";
+        await saveStoredPhoto("hero", "");
+        writeJson(STORAGE_CONFIG, state.config);
+        applyPhotoSlots();
+      });
+      document.getElementById("settingsUploadRecoveryBtn").addEventListener("click", () => {
+        document.getElementById("recoveryFileInput").click();
+      });
+      document.getElementById("settingsResetRecoveryBtn").addEventListener("click", async () => {
+        state.uploadedRecovery = "";
+        state.config.recoveryPhotoSrc = "recovery.png";
+        document.getElementById("cfgRecoveryImg").value = "recovery.png";
+        await saveStoredPhoto("recovery", "");
+        writeJson(STORAGE_CONFIG, state.config);
+        applyPhotoSlots();
+      });
+
+      // SOS Quick Drawer
+      const sosDrawer = document.getElementById("sosDrawerModal");
+      document.getElementById("openSosDrawerBtn").addEventListener("click", () => {
+        sosDrawer.classList.remove("hidden");
+        sosDrawer.classList.add("flex");
+      });
+      document.getElementById("closeSosDrawerBtn").addEventListener("click", () => {
+        sosDrawer.classList.add("hidden");
+        sosDrawer.classList.remove("flex");
+      });
+      sosDrawer.addEventListener("click", (e) => {
+        if (e.target === sosDrawer) {
+          sosDrawer.classList.add("hidden");
+          sosDrawer.classList.remove("flex");
+        }
+      });
+
+      // PWA install
+      document.getElementById("installPwaBtn").addEventListener("click", async () => {
+        if (!state.installPrompt) return;
+        state.installPrompt.prompt();
+        await state.installPrompt.userChoice;
+        state.installPrompt = null;
+        document.getElementById("installPwaBtn").classList.add("hidden");
+      });
+
+      // Search input
+      document.getElementById("searchInput").addEventListener("input", (e) => {
+        state.searchQuery = e.target.value;
+        renderWorkers();
+        applyAccent(state.config.accentColor);
+      });
+
+      // Copy Google Pay number
+      document.getElementById("copyGpayBtn").addEventListener("click", () => {
+        copyString(state.config.googlePayNumber);
+        showToast(I18N[state.lang].copiedGpay);
+      });
+
+      // Send UTR on WhatsApp
+      document.getElementById("sendUtrWaBtn").addEventListener("click", () => {
+        const name = document.getElementById("regName").value.trim() || "Worker";
+        const distId = document.getElementById("regDistrict").value;
+        const dist = DISTRICTS.find((d) => d.id === distId) || DISTRICTS[0];
+        const area = document.getElementById("regArea").value.trim() || "-";
+        const phone = document.getElementById("regPhone").value.trim() || "-";
+        const backup = document.getElementById("regBackupPhone").value.trim();
+        const utr = document.getElementById("regUtr").value.trim() || "Pending";
+        const cats = state.regCats
+          .map((cid) => {
+            const c = CATEGORIES.find((x) => x.id === cid);
+            return c ? langField(c) : cid;
+          })
+          .join(", ");
+        const lines = [
+          "രാത്രി തുണ രജിസ്ട്രേഷൻ UTR വെരിഫിക്കേഷൻ",
+          `പേര്: ${name}`,
+          `ജില്ല / ഏരിയ: ${langField(dist)} - ${area}`,
+          `ഫോൺ: ${phone}${backup ? ` (Backup: ${backup})` : ""}`,
+          `സർവീസുകൾ: ${cats || "-"}`,
+          `Google Pay: ${state.config.googlePayNumber}`,
+          `തുക: ₹${state.config.listingFee}`,
+          `UTR: ${utr}`
+        ];
+        window.open(
+          `https://wa.me/${toWaNumber(state.config.adminWhatsapp)}?text=${encodeURIComponent(lines.join("\n"))}`,
+          "_blank",
+          "noopener,noreferrer"
+        );
+      });
+
+      // Worker registration submit
+      document.getElementById("workerRegForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nextWorker = {
+          id: `w-${Date.now()}`,
+          name: document.getElementById("regName").value.trim(),
+          district: document.getElementById("regDistrict").value,
+          area: document.getElementById("regArea").value.trim(),
+          hours: state.config.serviceHours,
+          phone: document.getElementById("regPhone").value.trim(),
+          backupPhone: document.getElementById("regBackupPhone").value.trim(),
+          categories: state.regCats.length ? [...state.regCats] : ["car"],
+          joinedDate: isoDaysAgo(0),
+          validityDays: Number(state.config.listingDays || 45)
+        };
+        state.workers.unshift(nextWorker);
+        writeJson(STORAGE_WORKERS, state.workers);
+        e.target.reset();
+        renderAll();
+        showToast(I18N[state.lang].saved);
+      });
+
+      // Open Admin/Settings Modal
+      document.getElementById("openSettingsBtn").addEventListener("click", openSettingsModal);
+      document.getElementById("navAdmin").addEventListener("click", openSettingsModal);
+      document.getElementById("closeSettingsBtn").addEventListener("click", () => {
+        const modal = document.getElementById("settingsModal");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      });
+
+      // PIN gate unlock
+      document.getElementById("pinUnlockForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const entered = document.getElementById("adminPinInput").value.trim();
+        const err = document.getElementById("pinErrorMsg");
+        if (entered === getStoredPin()) {
+          state.unlocked = true;
+          document.getElementById("adminPinInput").value = "";
+          err.classList.add("hidden");
+          document.getElementById("adminPinGate").classList.add("hidden");
+          document.getElementById("adminUnlockedBody").classList.remove("hidden");
+          populateSettingsForm();
+          renderAdminWorkers();
+        } else {
+          err.textContent = I18N[state.lang].pinInvalid;
+          err.classList.remove("hidden");
+        }
+      });
+
+      document.getElementById("adminLockBtn").addEventListener("click", () => {
+        state.unlocked = false;
+        document.getElementById("adminPinInput").value = "";
+        document.getElementById("adminUnlockedBody").classList.add("hidden");
+        document.getElementById("adminPinGate").classList.remove("hidden");
+      });
+
+      // Tabs
+      const tabs = [
+        { btn: document.getElementById("tabWorkersBtn"), panel: document.getElementById("panelWorkers") },
+        { btn: document.getElementById("tabSiteBtn"), panel: document.getElementById("panelSite") },
+        { btn: document.getElementById("tabCloudBtn"), panel: document.getElementById("panelCloud") }
+      ];
+      tabs.forEach(({ btn, panel }) => {
+        btn.addEventListener("click", () => {
+          tabs.forEach((entry) => {
+            const active = entry.btn === btn;
+            entry.panel.classList.toggle("hidden", !active);
+            entry.btn.className = active
+              ? "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#48CAE4] text-[#07131E]"
+              : "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#07131E] text-[#D8F4FB]";
+            if (active) entry.btn.setAttribute("data-accent-bg", "true");
+            else {
+              entry.btn.removeAttribute("data-accent-bg");
+              entry.btn.style.backgroundColor = "";
+            }
+          });
+          populateSettingsForm();
+          applyAccent(state.config.accentColor);
+        });
+      });
+
+      // Expired override toggle
+      document.getElementById("overrideExpiredToggle").addEventListener("change", (e) => {
+        state.config.overrideExpiredPublic = e.target.checked;
+        writeJson(STORAGE_CONFIG, state.config);
+        renderWorkers();
+        applyAccent(state.config.accentColor);
+      });
+
+      // Admin CRUD form
+      document.getElementById("adminCancelEditBtn").addEventListener("click", () => {
+        document.getElementById("adminEditId").value = "";
+        document.getElementById("adminWorkerForm").reset();
+        document.getElementById("adminWHours").value = state.config.serviceHours;
+        document.getElementById("adminWJoined").value = isoDaysAgo(0);
+        document.getElementById("adminCancelEditBtn").classList.add("hidden");
+      });
+
+      document.getElementById("adminWorkerForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const editId = document.getElementById("adminEditId").value.trim();
+        const workerObj = {
+          id: editId || `w-${Date.now()}`,
+          name: document.getElementById("adminWName").value.trim(),
+          district: document.getElementById("adminWDistrict").value,
+          area: document.getElementById("adminWArea").value.trim(),
+          hours: document.getElementById("adminWHours").value.trim() || state.config.serviceHours,
+          phone: document.getElementById("adminWPhone").value.trim(),
+          backupPhone: document.getElementById("adminWBackup").value.trim(),
+          categories: state.adminCats.length ? [...state.adminCats] : ["car"],
+          joinedDate: document.getElementById("adminWJoined").value || isoDaysAgo(0),
+          validityDays: Number(state.config.listingDays || 45)
+        };
+        if (editId) {
+          state.workers = state.workers.map((w) => (w.id === editId ? workerObj : w));
+        } else {
+          state.workers.unshift(workerObj);
+        }
+        writeJson(STORAGE_WORKERS, state.workers);
+        document.getElementById("adminEditId").value = "";
+        document.getElementById("adminCancelEditBtn").classList.add("hidden");
+        e.target.reset();
+        document.getElementById("adminWHours").value = state.config.serviceHours;
+        document.getElementById("adminWJoined").value = isoDaysAgo(0);
+        renderAll();
+        showToast(I18N[state.lang].saved);
+      });
+
+      // Site & Payments Settings save
+      document.getElementById("panelSite").addEventListener("submit", (e) => {
+        e.preventDefault();
+        state.config = {
+          ...state.config,
+          siteName: document.getElementById("cfgSiteName").value.trim() || "രാത്രി തുണ",
+          serviceHours: document.getElementById("cfgServiceHours").value.trim() || "10:00 PM - 6:00 AM",
+          announcementEnabled: document.getElementById("cfgAnnouncementEnabled").checked,
+          announcementText: document.getElementById("cfgAnnouncementText").value.trim(),
+          listingFee: Number(document.getElementById("cfgFee").value || 380),
+          googlePayNumber: document.getElementById("cfgGooglePay").value.trim() || "7356250424",
+          adminWhatsapp: document.getElementById("cfgAdminWa").value.trim() || "917356250424",
+          accentColor: document.getElementById("cfgAccent").value || "#48CAE4",
+          sosAmbulance: document.getElementById("cfgSosAmbulance").value.trim() || "108",
+          sosFire: document.getElementById("cfgSosFire").value.trim() || "101",
+          sosPolice: document.getElementById("cfgSosPolice").value.trim() || "112",
+          sosHighway: document.getElementById("cfgSosHighway").value.trim() || "1033",
+          heroPhotoSrc: document.getElementById("cfgHeroImg").value.trim() || "hero.png",
+          recoveryPhotoSrc: document.getElementById("cfgRecoveryImg").value.trim() || "recovery.png"
+        };
+        writeJson(STORAGE_CONFIG, state.config);
+        renderAll();
+        showToast(I18N[state.lang].saved);
+      });
+
+      // Cloud Sync & Firebase Auth
+      document.getElementById("fsSaveBtn").addEventListener("click", () => {
+        state.sync = {
+          ...state.sync,
+          projectId: document.getElementById("fsProjectId").value.trim(),
+          collection: document.getElementById("fsCollection").value.trim() || "rathri_thuna_workers",
+          apiKey: document.getElementById("fsApiKey").value.trim()
+        };
+        writeJson(STORAGE_SYNC, state.sync);
+        showToast(I18N[state.lang].saved);
+      });
+      document.getElementById("fsPushBtn").addEventListener("click", pushToFirestore);
+      document.getElementById("fsPullBtn").addEventListener("click", pullFromFirestore);
+
+      document.getElementById("firebaseSignInForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const apiKey = (state.sync.apiKey || "").trim();
+        if (!apiKey) {
+          showToast("Save Firebase API Key first.");
+          return;
+        }
+        try {
+          const res = await fetch(
+            `https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${encodeURIComponent(apiKey)}`,
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                email: document.getElementById("fbEmail").value.trim(),
+                password: document.getElementById("fbPassword").value,
+                returnSecureToken: true
+              })
+            }
+          );
+          const data = await res.json();
+          if (!res.ok || !data.idToken) throw new Error("Sign-in failed");
+          state.sync.idToken = data.idToken;
+          writeJson(STORAGE_SYNC, state.sync);
+          document.getElementById("fbPassword").value = "";
+          showToast("Firebase Auth signed in.");
+        } catch (err) {
+          showToast(I18N[state.lang].pinInvalid);
+        }
+      });
+
+      document.getElementById("changePinForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nextPin = document.getElementById("newAdminPinInput").value.trim();
+        if (nextPin) {
+          updateStoredPin(nextPin);
+          document.getElementById("newAdminPinInput").value = "";
+          showToast(I18N[state.lang].saved);
+        }
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", async () => {
+      setupPwa();
+      wireEvents();
+      const [heroData, recoveryData] = await Promise.all([
+        loadStoredPhoto("hero"),
+        loadStoredPhoto("recovery")
+      ]);
+      state.uploadedHero = heroData;
+      state.uploadedRecovery = recoveryData;
+      renderAll();
+    });
+  </script>
+</body>
+</html>
